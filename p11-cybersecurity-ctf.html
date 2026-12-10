@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Cybersecurity & CTF Challenges by Pyarasani Uday Kumar featuring LetUsHack CTF (6th Place, 750 pts), KnowWhere CTF 4-Week Playground Series (Top 3% Best Rank), CyberSlay Quiz Winner, and Tata Cybersecurity Analyst Simulation.">
+    <meta name="keywords"
+        content="Cybersecurity, Capture The Flag, LetUsHack CTF, KnowWhere CTF, CyberParadigm, K-Hub, CyberSlay, Tata Forage Cybersecurity Simulation, Pyarasani Uday Kumar">
+    <meta name="author" content="Pyarasani Uday Kumar">
+    <title>Cybersecurity &amp; CTF Challenges | Pyarasani Uday Kumar</title>
+
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Detail Page Styling Consistent with Hackathons & Project Case Study Pages */
+        .case-study-hero {
+            padding-top: 140px;
+            padding-bottom: 48px;
+            text-align: center;
+            position: relative;
+            background: radial-gradient(circle at top, rgba(0, 240, 255, 0.06) 0%, transparent 70%);
+        }
+
+        .btn-back {
+            margin-bottom: 24px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--neon-cyan);
+            text-decoration: none;
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            transition: var(--transition-fast);
+        }
+
+        .btn-back:hover {
+            text-shadow: 0 0 8px var(--neon-cyan);
+            transform: translateX(-4px);
+        }
+
+        .hero-badges {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 22px 0 0;
+        }
+
+        .hero-badge {
+            font-family: var(--font-heading);
+            font-weight: 600;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .quick-jump-bar {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 26px;
+        }
+
+        .quick-jump-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(0, 240, 255, 0.22);
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            transition: var(--transition-fast);
+        }
+
+        .quick-jump-pill:hover {
+            color: var(--neon-cyan);
+            border-color: var(--neon-cyan);
+            background: rgba(0, 240, 255, 0.08);
+            transform: translateY(-2px);
+        }
+
+        /* Section Containers */
+        .cyber-section {
+            padding: 28px 0;
+        }
+
+        .cyber-panel {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 34px;
+        }
+
+        .cyber-panel-featured {
+            border-color: rgba(0, 240, 255, 0.42);
+            background: linear-gradient(135deg, rgba(10, 14, 28, 0.88) 0%, rgba(0, 114, 255, 0.08) 55%, rgba(0, 240, 255, 0.06) 100%);
+            box-shadow: 0 12px 36px rgba(0, 240, 255, 0.14), inset 0 0 24px rgba(0, 240, 255, 0.04);
+        }
+
+        .cyber-panel-featured:hover {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 16px 42px rgba(0, 240, 255, 0.22), inset 0 0 28px rgba(0, 240, 255, 0.07);
+        }
+
+        .cyber-split {
+            display: grid;
+            grid-template-columns: 1.04fr 0.96fr;
+            gap: 34px;
+            align-items: center;
+        }
+
+        @media (max-width: 992px) {
+            .cyber-split {
+                grid-template-columns: 1fr;
+                gap: 26px;
+            }
+        }
+
+        .cyber-header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .cyber-icon-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: rgba(0, 240, 255, 0.1);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            color: var(--neon-cyan);
+            box-shadow: 0 0 16px rgba(0, 240, 255, 0.2);
+            flex-shrink: 0;
+        }
+
+        .cyber-badges-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .cyber-title {
+            font-family: var(--font-heading);
+            font-size: clamp(1.42rem, 2.5vw, 1.85rem);
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+            line-height: 1.25;
+        }
+
+        .cyber-desc {
+            color: var(--text-secondary);
+            font-size: 0.96rem;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .cyber-meta-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .cyber-meta-grid-3 {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        @media (max-width: 768px) {
+            .cyber-meta-grid-3 {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 576px) {
+            .cyber-meta-grid,
+            .cyber-meta-grid-3 {
+                grid-template-columns: 1fr;
+            }
+
+            .cyber-panel {
+                padding: 22px;
+            }
+        }
+
+        .cyber-meta-item {
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid rgba(0, 240, 255, 0.12);
+            border-radius: 10px;
+            padding: 11px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .cyber-meta-label {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--neon-cyan);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .cyber-meta-value {
+            font-family: var(--font-heading);
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            line-height: 1.35;
+        }
+
+        .cyber-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        /* Interactive Switchers (LetUsHack Evidence & KnowWhere Weekly Tabs) */
+        .evidence-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .evidence-tab-btn {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            border-radius: 8px;
+            padding: 8px 13px;
+            color: var(--text-secondary);
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition-fast);
+        }
+
+        .evidence-tab-btn:hover {
+            border-color: var(--neon-cyan);
+            color: var(--text-primary);
+        }
+
+        .evidence-tab-btn.active {
+            background: rgba(0, 240, 255, 0.14);
+            border-color: var(--neon-cyan);
+            color: var(--neon-cyan);
+            box-shadow: 0 0 12px rgba(0, 240, 255, 0.2);
+        }
+
+        /* Weekly Selector Cards for KnowWhere CTF */
+        .week-selector-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+            margin: 20px 0 22px;
+        }
+
+        @media (max-width: 768px) {
+            .week-selector-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        .week-tab-card {
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid rgba(0, 240, 255, 0.16);
+            border-radius: 12px;
+            padding: 13px 14px;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            transition: var(--transition-fast);
+        }
+
+        .week-tab-card:hover {
+            border-color: rgba(0, 240, 255, 0.45);
+            background: rgba(0, 240, 255, 0.06);
+            transform: translateY(-2px);
+        }
+
+        .week-tab-card.active {
+            border-color: var(--neon-cyan);
+            background: rgba(0, 240, 255, 0.11);
+            box-shadow: 0 0 18px rgba(0, 240, 255, 0.22);
+        }
+
+        .week-tab-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+
+        .week-tab-name {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: var(--neon-cyan);
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .week-tab-peak {
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            padding: 2px 7px;
+            border-radius: 999px;
+            background: rgba(16, 185, 129, 0.18);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.4);
+        }
+
+        .week-tab-score {
+            font-family: var(--font-heading);
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .week-tab-rank {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .dual-preview-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        @media (max-width: 820px) {
+            .dual-preview-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Browser Mockup Frame */
+        .browser-mockup {
+            background: #090b11;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            box-shadow: 0 20px 45px rgba(0, 240, 255, 0.08), 0 0 20px rgba(0, 0, 0, 0.8);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition-smooth);
+        }
+
+        .browser-mockup:hover {
+            border-color: rgba(0, 240, 255, 0.35);
+            box-shadow: 0 25px 50px rgba(0, 240, 255, 0.16);
+        }
+
+        .browser-header {
+            background: rgba(255, 255, 255, 0.02);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .browser-dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .browser-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .browser-dot.red {
+            background: #ff5f56;
+        }
+
+        .browser-dot.yellow {
+            background: #ffbd2e;
+        }
+
+        .browser-dot.green {
+            background: #27c93f;
+        }
+
+        .browser-address {
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 6px;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            padding: 4px 12px;
+            flex: 1;
+            max-width: 240px;
+            text-align: center;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .browser-body {
+            position: relative;
+            background: #0b0e17;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            min-height: 250px;
+        }
+
+        .browser-img {
+            width: 100%;
+            height: auto;
+            max-height: 350px;
+            object-fit: contain;
+            border-radius: 6px;
+            transition: transform 0.45s ease;
+            display: block;
+        }
+
+        .browser-mockup:hover .browser-img {
+            transform: scale(1.02);
+        }
+
+        /* Lightbox Modal with Zoom & Gallery Nav */
+        .lightbox-modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(3, 3, 6, 0.95);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .lightbox-modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .lightbox-inner {
+            position: relative;
+            max-width: 1020px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .lightbox-stage {
+            position: relative;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: auto;
+            max-height: 78vh;
+        }
+
+        .lightbox-content {
+            max-width: 100%;
+            max-height: 75vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border: 2px solid rgba(0, 240, 255, 0.38);
+            border-radius: 12px;
+            box-shadow: 0 0 36px rgba(0, 240, 255, 0.25);
+            background: #0a0b14;
+            cursor: zoom-in;
+            transition: transform 0.25s ease;
+        }
+
+        .lightbox-content.zoomed {
+            max-height: none;
+            max-width: none;
+            width: 140%;
+            cursor: zoom-out;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 22px;
+            right: 28px;
+            font-size: 2.1rem;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: var(--transition-fast);
+            z-index: 10001;
+            background: transparent;
+            border: none;
+        }
+
+        .lightbox-close:hover {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 8px var(--neon-cyan);
+        }
+
+        .lightbox-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .lightbox-nav-btn {
+            background: rgba(10, 14, 28, 0.9);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            color: var(--text-primary);
+            border-radius: 8px;
+            padding: 7px 14px;
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition-fast);
+        }
+
+        .lightbox-nav-btn:hover {
+            border-color: var(--neon-cyan);
+            color: var(--neon-cyan);
+        }
+
+        .lightbox-caption {
+            color: var(--text-secondary);
+            font-family: var(--font-heading);
+            font-size: 0.94rem;
+            text-align: center;
+            background: rgba(10, 11, 20, 0.88);
+            padding: 10px 18px;
+            border-radius: 8px;
+            border: 1px solid rgba(0, 240, 255, 0.2);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Interactive Canvas Particle Background -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Sticky Navigation Bar -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="index.html#home" class="logo" aria-label="Home">
+                <span>&lt;/&gt;</span> Uday Kumar
+            </a>
+
+            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle Navigation Menu" aria-controls="nav-links"
+                aria-expanded="false">
+                <i class="fa-solid fa-bars-staggered"></i>
+            </button>
+
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#skills">Skills</a></li>
+                <li><a href="index.html#projects">Projects</a></li>
+                <li><a href="index.html#certifications" class="active">Certifications</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Header -->
+        <section class="case-study-hero">
+            <div class="container">
+                <div>
+                    <a href="index.html#certifications" class="btn-back">
+                        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                        <span>Back to Portfolio</span>
+                    </a>
+                </div>
+
+                <div class="hero-welcome" style="margin: 0 auto 18px;">
+                    <span class="hero-status-dot" aria-hidden="true"></span>
+                    <span>Security.audit() // CTF &amp; Cybersecurity Domain</span>
+                </div>
+
+                <h1 class="hero-title" style="font-size: clamp(2.1rem, 4.6vw, 3.3rem); margin-bottom: 14px;">
+                    Cybersecurity &amp; CTF Challenges
+                </h1>
+
+                <p class="hero-tagline" style="max-width: 740px; margin: 0 auto;">
+                    Hands-on Security | Capture The Flag | Technical Challenges &mdash; bringing together competitive
+                    CTF rankings, weekly Playground Series milestones, quiz first-place recognition, and enterprise IAM
+                    simulation.
+                </p>
+
+                <div class="hero-badges">
+                    <span class="hero-badge"
+                        style="background: rgba(0, 240, 255, 0.14); color: var(--neon-cyan); border: 1px solid rgba(0, 240, 255, 0.4);">
+                        <i class="fa-solid fa-flag"></i> 6th Place &middot; LetUsHack CTF
+                    </span>
+                    <span class="hero-badge"
+                        style="background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35);">
+                        <i class="fa-solid fa-shield-halved"></i> Top 3% Weekly &middot; KnowWhere
+                    </span>
+                    <span class="hero-badge"
+                        style="background: rgba(112, 0, 255, 0.15); color: #a855f7; border: 1px solid rgba(112, 0, 255, 0.35);">
+                        <i class="fa-solid fa-award"></i> 1st Place &middot; CyberSlay Quiz
+                    </span>
+                    <span class="hero-badge"
+                        style="background: rgba(0, 114, 255, 0.15); color: #60a5fa; border: 1px solid rgba(0, 114, 255, 0.35);">
+                        <i class="fa-solid fa-user-shield"></i> Tata IAM Job Simulation
+                    </span>
+                </div>
+
+                <div class="quick-jump-bar" aria-label="Jump to cybersecurity sections">
+                    <a href="#letushack-ctf" class="quick-jump-pill">01. LetUsHack CTF</a>
+                    <a href="#knowwhere-ctf" class="quick-jump-pill">02. KnowWhere 4-Week Series</a>
+                    <a href="#cyberslay-quiz" class="quick-jump-pill">03. CyberSlay Quiz Winner</a>
+                    <a href="#tata-cybersecurity" class="quick-jump-pill">04. Tata IAM Simulation</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: LetUsHack CTF – One-Day Challenge (Featured) -->
+        <section id="letushack-ctf" class="cyber-section">
+            <div class="container">
+                <div class="glass-panel cyber-panel cyber-panel-featured reveal">
+                    <div class="cyber-split">
+                        <!-- Left: Details -->
+                        <div>
+                            <div class="cyber-header-row">
+                                <div class="cyber-icon-box" aria-hidden="true">
+                                    <i class="fa-solid fa-shield-halved"></i>
+                                </div>
+                                <div class="cyber-badges-row">
+                                    <span class="project-badge"
+                                        style="background: rgba(0, 240, 255, 0.16); color: var(--neon-cyan); border: 1px solid rgba(0, 240, 255, 0.45);">6TH
+                                        PLACE</span>
+                                    <span class="project-badge"
+                                        style="background: rgba(112, 0, 255, 0.16); color: #a855f7; border: 1px solid rgba(112, 0, 255, 0.35);">750
+                                        POINTS</span>
+                                    <span class="project-badge"
+                                        style="background: rgba(0, 114, 255, 0.16); color: #60a5fa; border: 1px solid rgba(0, 114, 255, 0.35);">ONE-DAY
+                                        CTF</span>
+                                </div>
+                            </div>
+
+                            <h2 class="cyber-title">LetUsHack CTF &ndash; One-Day Challenge</h2>
+
+                            <p class="cyber-desc">
+                                Participated in the Hands-on Cybersecurity Workshop &amp; CTF Challenge hosted by
+                                CyberParadigm at Keshav Memorial College of Engineering on the LetUsHack platform.
+                                Competed as part of Team 4 (team of 3), securing 6th Place overall with 750 points.
+                            </p>
+
+                            <div class="cyber-meta-grid">
+                                <div class="cyber-meta-item">
+                                    <span class="cyber-meta-label">Platform &amp; Organizer</span>
+                                    <span class="cyber-meta-value">LetUsHack &middot; CyberParadigm</span>
+                                </div>
+                                <div class="cyber-meta-item">
+                                    <span class="cyber-meta-label">Location &amp; Date</span>
+                                    <span class="cyber-meta-value">KMCE &middot; 25 August 2026</span>
+                                </div>
+                                <div class="cyber-meta-item">
+                                    <span class="cyber-meta-label">Position &amp; Score</span>
+                                    <span class="cyber-meta-value" style="color: var(--neon-cyan);">6th Place &middot;
+                                        750 points</span>
+                                </div>
+                                <div class="cyber-meta-item">
+                                    <span class="cyber-meta-label">Team Details</span>
+                                    <span class="cyber-meta-value">Team 4 (Team of 3 Members)</span>
+                                </div>
+                                <div class="cyber-meta-item" style="grid-column: 1 / -1;">
+                                    <span class="cyber-meta-label">Team Roster</span>
+                                    <span class="cyber-meta-value">Pyarasani Uday &middot; Mohammad Asif &middot;
+                                        Krishna Bajaj (Team Leader)</span>
+                                </div>
+                            </div>
+
+                            <div class="cyber-actions">
+                                <button type="button" class="btn btn-primary" id="letushack-open-gallery-btn">
+                                    <i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i>
+                                    <span>View Evidence Gallery (3)</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Right: Switchable Real Evidence Preview -->
+                        <div>
+                            <div class="evidence-tabs" role="tablist" aria-label="LetUsHack CTF evidence selector">
+                                <button type="button" class="evidence-tab-btn active" data-letushack-idx="0">
+                                    <i class="fa-solid fa-certificate"></i> Certificate
+                                </button>
+                                <button type="button" class="evidence-tab-btn" data-letushack-idx="1">
+                                    <i class="fa-solid fa-ranking-star"></i> Scoreboard
+                                </button>
+                                <button type="button" class="evidence-tab-btn" data-letushack-idx="2">
+                                    <i class="fa-solid fa-users"></i> Team 4
+                                </button>
+                            </div>
+
+                            <div class="browser-mockup" id="letushack-preview-card" style="cursor: pointer;">
+                                <div class="browser-header">
+                                    <div class="browser-dots">
+                                        <span class="browser-dot red"></span>
+                                        <span class="browser-dot yellow"></span>
+                                        <span class="browser-dot green"></span>
+                                    </div>
+                                    <div class="browser-address" id="letushack-preview-filename">certificate.jpeg</div>
+                                    <div style="font-size: 0.76rem; color: var(--neon-cyan); white-space: nowrap;">
+                                        <i class="fa-solid fa-magnifying-glass-plus"></i> Enlarge
+                                    </div>
+                                </div>
+                                <div class="browser-body">
+                                    <img src="Certificates/letushack/certificate.jpeg"
+                                        alt="LetUsHack CTF Certificate of Participation" class="browser-img"
+                                        id="letushack-preview-img">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: KnowWhere CTF – Playground Series (4 Weeks) -->
+        <section id="knowwhere-ctf" class="cyber-section">
+            <div class="container">
+                <div class="glass-panel cyber-panel cyber-panel-featured reveal">
+                    <div class="cyber-header-row">
+                        <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+                            <div class="cyber-icon-box" aria-hidden="true">
+                                <i class="fa-solid fa-terminal"></i>
+                            </div>
+                            <div>
+                                <h2 class="cyber-title" style="margin-bottom: 4px;">KnowWhere CTF &ndash; Playground
+                                    Series</h2>
+                                <p style="margin: 0; font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-secondary);">
+                                    4-Week Weekend CTF Series &middot; Presented by CyberParadigm &amp; K-Hub
+                                </p>
+                            </div>
+                        </div>
+                        <div class="cyber-badges-row">
+                            <span class="project-badge"
+                                style="background: rgba(112, 0, 255, 0.16); color: #a855f7; border: 1px solid rgba(112, 0, 255, 0.35);">4-WEEK
+                                CTF</span>
+                            <span class="project-badge"
+                                style="background: rgba(0, 114, 255, 0.16); color: #60a5fa; border: 1px solid rgba(0, 114, 255, 0.35);">SOLO
+                                · ALPHAX</span>
+                            <span class="project-badge"
+                                style="background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4);">BEST:
+                                TOP 3%</span>
+                        </div>
+                    </div>
+
+                    <p class="cyber-desc">
+                        Completed all four consecutive weeks of the KnowWhere CTF Playground Series on
+                        <code>ctf.letushack.com</code> as an Individual / Solo participant under <strong>AlphaX</strong>
+                        (affiliated with KMCE). Progressed from <strong>#8 (Top 19%)</strong> in Week 01 to
+                        <strong>#2 on the leaderboard</strong> across Weeks 02–04, achieving a peak weekly standing of
+                        <strong>Top 3% (4/4 solves)</strong> in Week 03 and earning four verified achievement
+                        certificates.
+                    </p>
+
+                    <div class="cyber-meta-grid cyber-meta-grid-3">
+                        <div class="cyber-meta-item">
+                            <span class="cyber-meta-label">Platform &amp; Organizers</span>
+                            <span class="cyber-meta-value">LetUsHack &middot; CyberParadigm &amp; K-Hub</span>
+                        </div>
+                        <div class="cyber-meta-item">
+                            <span class="cyber-meta-label">Participant Handle &amp; Affiliation</span>
+                            <span class="cyber-meta-value">Individual / Solo &middot; AlphaX (KMCE)</span>
+                        </div>
+                        <div class="cyber-meta-item">
+                            <span class="cyber-meta-label">Series Peak Achievement</span>
+                            <span class="cyber-meta-value" style="color: #34d399;">Top 3% Weekly (Week 03) &middot; #2
+                                Leaderboard</span>
+                        </div>
+                    </div>
+
+                    <!-- Interactive 4-Week Selector -->
+                    <div class="week-selector-grid" role="tablist" aria-label="KnowWhere CTF weekly selector">
+                        <button type="button" class="week-tab-card" data-week-idx="0">
+                            <div class="week-tab-top">
+                                <span class="week-tab-name">Week 01</span>
+                                <span class="week-tab-rank">#8 · 339 pts</span>
+                            </div>
+                            <div class="week-tab-score">4 / 5 Solved</div>
+                            <div class="week-tab-rank">Top 19% Weekly Standing</div>
+                        </button>
+                        <button type="button" class="week-tab-card" data-week-idx="1">
+                            <div class="week-tab-top">
+                                <span class="week-tab-name">Week 02</span>
+                                <span class="week-tab-rank">#2 · 1,338 pts</span>
+                            </div>
+                            <div class="week-tab-score">5 / 6 Solved</div>
+                            <div class="week-tab-rank">Top 9% Weekly Standing</div>
+                        </button>
+                        <button type="button" class="week-tab-card active" data-week-idx="2">
+                            <div class="week-tab-top">
+                                <span class="week-tab-name">Week 03</span>
+                                <span class="week-tab-peak">Best · #2</span>
+                            </div>
+                            <div class="week-tab-score">4 / 4 Solved</div>
+                            <div class="week-tab-rank" style="color: #34d399;">Top 3% Weekly Standing</div>
+                        </button>
+                        <button type="button" class="week-tab-card" data-week-idx="3">
+                            <div class="week-tab-top">
+                                <span class="week-tab-name">Week 04</span>
+                                <span class="week-tab-rank">#2 · 1,547 pts</span>
+                            </div>
+                            <div class="week-tab-score">1 / 1 Solved</div>
+                            <div class="week-tab-rank">Top 5% Weekly Standing</div>
+                        </button>
+                    </div>
+
+                    <!-- Active Week Stats Summary -->
+                    <div class="cyber-meta-grid cyber-meta-grid-3" style="margin-bottom: 18px;">
+                        <div class="cyber-meta-item">
+                            <span class="cyber-meta-label">Active Mission</span>
+                            <span class="cyber-meta-value" id="kw-active-mission">Week 03 &middot; Mission ID
+                                F37D1B24B</span>
+                        </div>
+                        <div class="cyber-meta-item">
+                            <span class="cyber-meta-label">Verified Objective &amp; Standing</span>
+                            <span class="cyber-meta-value" style="color: var(--neon-cyan);" id="kw-active-standing">4/4
+                                Solved &middot; Top 3%</span>
+                        </div>
+                        <div class="cyber-meta-item">
+                            <span class="cyber-meta-label">Scoreboard Snapshot</span>
+                            <span class="cyber-meta-value" id="kw-active-board">Rank #2 &middot; 1,525 pts (13
+                                solves)</span>
+                        </div>
+                    </div>
+
+                    <!-- Dual Previews: Weekly Certificate + Weekly Leaderboard -->
+                    <div class="dual-preview-grid">
+                        <div class="browser-mockup" id="kw-cert-card" style="cursor: pointer;">
+                            <div class="browser-header">
+                                <div class="browser-dots">
+                                    <span class="browser-dot red"></span>
+                                    <span class="browser-dot yellow"></span>
+                                    <span class="browser-dot green"></span>
+                                </div>
+                                <div class="browser-address" id="kw-cert-filename">week3.png</div>
+                                <div style="font-size: 0.76rem; color: var(--neon-cyan); white-space: nowrap;">
+                                    <i class="fa-solid fa-magnifying-glass-plus"></i> Certificate
+                                </div>
+                            </div>
+                            <div class="browser-body">
+                                <img src="Certificates/Knowhere ctf/week3.png"
+                                    alt="KnowWhere CTF Verified Achievement Certificate" class="browser-img"
+                                    id="kw-cert-img">
+                            </div>
+                        </div>
+
+                        <div class="browser-mockup" id="kw-board-card" style="cursor: pointer;">
+                            <div class="browser-header">
+                                <div class="browser-dots">
+                                    <span class="browser-dot red"></span>
+                                    <span class="browser-dot yellow"></span>
+                                    <span class="browser-dot green"></span>
+                                </div>
+                                <div class="browser-address" id="kw-board-filename">=w3 leaderboard.png</div>
+                                <div style="font-size: 0.76rem; color: var(--neon-cyan); white-space: nowrap;">
+                                    <i class="fa-solid fa-magnifying-glass-plus"></i> Leaderboard
+                                </div>
+                            </div>
+                            <div class="browser-body">
+                                <img src="Certificates/Knowhere ctf/=w3 leaderboard.png"
+                                    alt="KnowWhere CTF Weekly Leaderboard Snapshot" class="browser-img"
+                                    id="kw-board-img">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: CyberSlay Quiz Winner – First Place -->
+        <section id="cyberslay-quiz" class="cyber-section">
+            <div class="container">
+                <div class="glass-panel cyber-panel reveal">
+                    <div class="cyber-split">
+                        <!-- Left: Details -->
+                        <div>
+                            <div class="cyber-header-row">
+                                <div class="cyber-icon-box" aria-hidden="true">
+                                    <i class="fa-solid fa-medal"></i>
+                                </div>
+                                <div class="cyber-badges-row">
+                                    <span class="project-badge"
+                                        style="background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4);">FIRST
+                                        PLACE</span>
+                                    <span class="project-badge"
+                                        style="background: rgba(0, 240, 255, 0.12); color: var(--neon-cyan); border: 1px solid rgba(0, 240, 255, 0.3);">CYBERSECURITY
+                                        QUIZ</span>
+                                </div>
+                            </div>
+
+                            <h2 class="cyber-title">CyberSlay Quiz Winner &ndash; First Place</h2>
+
+                            <p class="cyber-desc">
+                                Awarded First Place / Winner of the Cybersecurity Quiz conducted at the CyberSlay Meetup,
+                                proudly hosted by KLEAP Institute of Information Security. Demonstrated strong speed and
+                                foundational knowledge across core security concepts.
+                            </p>
+
+                            <div class="cyber-meta-grid">
+                                <div class="cyber-meta-item">
+                                    <span class="cyber-meta-label">Organizer</span>
+                                    <span class="cyber-meta-value">KLEAP Institute of Information Security</span>
+                                </div>
+                                <div class="cyber-meta-item">
+                                    <span class="cyber-meta-label">Date &amp; Host</span>
+                                    <span class="cyber-meta-value">30 May 2026 &middot; Akanksha Reddy</span>
+                                </div>
+                                <div class="cyber-meta-item">
+                                    <span class="cyber-meta-label">Event</span>
+                                    <span class="cyber-meta-value">CyberSlay Meetup</span>
+                                </div>
+                                <div class="cyber-meta-item">
+                                    <span class="cyber-meta-label">Achievement</span>
+                                    <span class="cyber-meta-value" style="color: #34d399;">First Place (Quiz
+                                        Winner)</span>
+                                </div>
+                            </div>
+
+                            <div class="cyber-actions">
+                                <button type="button" class="btn btn-primary single-cert-trigger"
+                                    data-cert-src="Certificates/Cuber clay event .jpeg"
+                                    data-cert-title="CyberSlay Meetup – Cybersecurity Quiz Winner (First Place · 30 May 2026)">
+                                    <i class="fa-solid fa-award" aria-hidden="true"></i>
+                                    <span>View Certificate</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Right: Real Certificate Preview -->
+                        <div class="browser-mockup single-cert-trigger" style="cursor: pointer;"
+                            data-cert-src="Certificates/Cuber clay event .jpeg"
+                            data-cert-title="CyberSlay Meetup – Cybersecurity Quiz Winner (First Place · 30 May 2026)">
+                            <div class="browser-header">
+                                <div class="browser-dots">
+                                    <span class="browser-dot red"></span>
+                                    <span class="browser-dot yellow"></span>
+                                    <span class="browser-dot green"></span>
+                                </div>
+                                <div class="browser-address">Cuber clay event .jpeg</div>
+                                <div style="font-size: 0.76rem; color: var(--neon-cyan); white-space: nowrap;">
+                                    <i class="fa-solid fa-magnifying-glass-plus"></i> Enlarge
+                                </div>
+                            </div>
+                            <div class="browser-body">
+                                <img src="Certificates/Cuber clay event .jpeg"
+                                    alt="CyberSlay Quiz Winner Certificate of Achievement" class="browser-img">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Tata Cybersecurity Analyst Job Simulation -->
+        <section id="tata-cybersecurity" class="cyber-section">
+            <div class="container">
+                <div class="glass-panel cyber-panel reveal">
+                    <div class="cyber-split">
+                        <!-- Left: Details -->
+                        <div>
+                            <div class="cyber-header-row">
+                                <div class="cyber-icon-box" aria-hidden="true">
+                                    <i class="fa-solid fa-user-shield"></i>
+                                </div>
+                                <div class="cyber-badges-row">
+                                    <span class="project-badge"
+                                        style="background: rgba(112, 0, 255, 0.16); color: #a855f7; border: 1px solid rgba(112, 0, 255, 0.35);">JOB
+                                        SIMULATION</span>
+                                    <span class="project-badge"
+                                        style="background: rgba(0, 114, 255, 0.16); color: #60a5fa; border: 1px solid rgba(0, 114, 255, 0.35);">TATA
+                                        &middot; FORAGE</span>
+                                </div>
+                            </div>
+
+                            <h2 class="cyber-title">Tata Cybersecurity Analyst Job Simulation</h2>
+
+                            <p class="cyber-desc">
+                                Completed the practical Tata Cybersecurity Analyst Job Simulation via Forage, completing
+                                hands-on security consulting tasks spanning Identity &amp; Access Management (IAM)
+                                fundamentals, strategy assessment, custom IAM solution design, and platform
+                                integration.
+                            </p>
+
+                            <div class="cyber-meta-grid">
+                                <div class="cyber-meta-item">
+                                    <span class="cyber-meta-label">Organization &amp; Platform</span>
+                                    <span class="cyber-meta-value">Tata &middot; Forage</span>
+                                </div>
+                                <div class="cyber-meta-item">
+                                    <span class="cyber-meta-label">Completion Date</span>
+                                    <span class="cyber-meta-value">28 April 2026</span>
+                                </div>
+                                <div class="cyber-meta-item" style="grid-column: 1 / -1;">
+                                    <span class="cyber-meta-label">Practical Tasks Completed</span>
+                                    <span class="cyber-meta-value">IAM Fundamentals &middot; IAM Strategy Assessment
+                                        &middot; Custom IAM Solutions &middot; Platform Integration</span>
+                                </div>
+                            </div>
+
+                            <div class="cyber-actions">
+                                <button type="button" class="btn btn-primary single-cert-trigger"
+                                    data-cert-src="Certificates/tata cyber secutiy .jpeg"
+                                    data-cert-title="Tata Cybersecurity Analyst Job Simulation – Forage Certificate (28 April 2026)">
+                                    <i class="fa-solid fa-award" aria-hidden="true"></i>
+                                    <span>View Certificate</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Right: Real Certificate Preview -->
+                        <div class="browser-mockup single-cert-trigger" style="cursor: pointer;"
+                            data-cert-src="Certificates/tata cyber secutiy .jpeg"
+                            data-cert-title="Tata Cybersecurity Analyst Job Simulation – Forage Certificate (28 April 2026)">
+                            <div class="browser-header">
+                                <div class="browser-dots">
+                                    <span class="browser-dot red"></span>
+                                    <span class="browser-dot yellow"></span>
+                                    <span class="browser-dot green"></span>
+                                </div>
+                                <div class="browser-address">tata cyber secutiy .jpeg</div>
+                                <div style="font-size: 0.76rem; color: var(--neon-cyan); white-space: nowrap;">
+                                    <i class="fa-solid fa-magnifying-glass-plus"></i> Enlarge
+                                </div>
+                            </div>
+                            <div class="browser-body">
+                                <img src="Certificates/tata cyber secutiy .jpeg"
+                                    alt="Tata Cybersecurity Analyst Job Simulation Certificate" class="browser-img">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Back Navigation CTA -->
+        <section id="links" style="padding: 46px 0 80px; text-align: center;">
+            <div class="container">
+                <div class="glass-panel reveal" style="max-width: 760px; margin: 0 auto; padding: 36px 28px;">
+                    <h2 class="section-title text-neon-glow"
+                        style="font-size: 1.8rem; margin-bottom: 14px; justify-content: center; text-align: center;">
+                        Continue Exploring Portfolio</h2>
+                    <p style="color: var(--text-secondary); max-width: 520px; margin: 0 auto 26px auto;">
+                        Return to the main Certifications showcase or jump directly to my Hackathons &amp; Technical
+                        Competitions journey:
+                    </p>
+
+                    <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
+                        <a href="index.html#certifications" class="btn btn-primary">
+                            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                            <span>Back to Certifications</span>
+                        </a>
+                        <a href="p10-hackathons-competitions.html" class="btn btn-secondary">
+                            <i class="fa-solid fa-trophy" aria-hidden="true"></i>
+                            <span>Hackathons Journey</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content"
+                style="padding-bottom: 15px; border-bottom: 1px solid rgba(255, 255, 255, 0.03);">
+                <div class="footer-text">
+                    &copy; 2026 <span>Pyarasani Uday Kumar</span>. Built with passion, consistency, and code.
+                </div>
+                <div class="footer-socials">
+                    <a href="https://www.linkedin.com/in/pyarasani-uday-kumar-9b9190366/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3B1h8UChZWR5uLgJzlyb17Gw%3D%3D"
+                        target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i
+                            class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="https://github.com/PyarasaniUday" target="_blank" rel="noopener noreferrer"
+                        aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                </div>
+            </div>
+            <div
+                style="margin-top: 15px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 0.8rem; color: var(--text-secondary); font-family: var(--font-mono);">
+                <div>
+                    <i class="fa-regular fa-envelope" style="color: var(--neon-cyan); margin-right: 5px;"></i>
+                    Email: <a href="mailto:udaypyarasani02@gmail.com"
+                        style="color: inherit; text-decoration: none; transition: var(--transition-fast);"
+                        onmouseover="this.style.color='var(--neon-cyan)'"
+                        onmouseout="this.style.color='inherit'">udaypyarasani02@gmail.com</a>
+                </div>
+                <div>
+                    <i class="fa-brands fa-linkedin-in" style="color: var(--neon-cyan); margin-right: 5px;"></i>
+                    LinkedIn: <a
+                        href="https://www.linkedin.com/in/pyarasani-uday-kumar-9b9190366/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3B1h8UChZWR5uLgJzlyb17Gw%3D%3D"
+                        target="_blank" rel="noopener noreferrer"
+                        style="color: inherit; text-decoration: none; transition: var(--transition-fast);"
+                        onmouseover="this.style.color='var(--neon-cyan)'"
+                        onmouseout="this.style.color='inherit'">Connect on LinkedIn</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Enlarged Lightbox Modal with Prev/Next & Zoom -->
+    <div id="ctf-lightbox" class="lightbox-modal" aria-hidden="true">
+        <button type="button" class="lightbox-close" id="ctf-lightbox-close"
+            aria-label="Close certificate preview">&times;</button>
+        <div class="lightbox-inner">
+            <div class="lightbox-stage">
+                <img class="lightbox-content" id="ctf-lightbox-img" src="" alt="Enlarged Certificate Preview">
+            </div>
+            <div class="lightbox-controls">
+                <button type="button" class="lightbox-nav-btn" id="ctf-lightbox-prev">
+                    <i class="fa-solid fa-chevron-left"></i> Prev
+                </button>
+                <button type="button" class="lightbox-nav-btn" id="ctf-lightbox-zoom">
+                    <i class="fa-solid fa-magnifying-glass-plus"></i> Toggle Zoom
+                </button>
+                <button type="button" class="lightbox-nav-btn" id="ctf-lightbox-next">
+                    Next <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+            <div class="lightbox-caption" id="ctf-lightbox-caption"></div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // LetUsHack Evidence Data
+            const letushackItems = [
+                {
+                    src: 'Certificates/letushack/certificate.jpeg',
+                    filename: 'certificate.jpeg',
+                    title: 'LetUsHack CTF – Certificate of Participation (KMCE · 25 August 2026)'
+                },
+                {
+                    src: 'Certificates/letushack/lederboard.png',
+                    filename: 'lederboard.png',
+                    title: 'LetUsHack CTF – Scoreboard showing Team 4 at 6th Place (750 pts)'
+                },
+                {
+                    src: 'Certificates/letushack/team name (2).png',
+                    filename: 'team name (2).png',
+                    title: 'LetUsHack CTF – Team 4 Roster (Pyarasani Uday, Mohammad Asif, Krishna Bajaj)'
+                }
+            ];
+
+            // KnowWhere 4-Week Data
+            const knowwhereWeeks = [
+                {
+                    mission: 'Week 01 · Mission ID F17D1B24B',
+                    standing: '4/5 Solved · Top 19% Weekly',
+                    board: 'Rank #8 · 339 pts (4 solves)',
+                    certSrc: 'Certificates/Knowhere ctf/week1.png',
+                    certFilename: 'week1.png',
+                    certTitle: 'KnowWhere CTF – Week 01 Certificate (4/5 Solved · Top 19%)',
+                    boardSrc: 'Certificates/Knowhere ctf/w1 leaderboard.png',
+                    boardFilename: 'w1 leaderboard.png',
+                    boardTitle: 'KnowWhere CTF – Week 01 Leaderboard (AlphaX #8 · 339 pts)'
+                },
+                {
+                    mission: 'Week 02 · Mission ID F27D1B24B',
+                    standing: '5/6 Solved · Top 9% Weekly',
+                    board: 'Rank #2 · 1,338 pts (12 solves)',
+                    certSrc: 'Certificates/Knowhere ctf/week2.png',
+                    certFilename: 'week2.png',
+                    certTitle: 'KnowWhere CTF – Week 02 Certificate (5/6 Solved · Top 9%)',
+                    boardSrc: 'Certificates/Knowhere ctf/w2 lederboard.png',
+                    boardFilename: 'w2 lederboard.png',
+                    boardTitle: 'KnowWhere CTF – Week 02 Leaderboard (AlphaX #2 · 1,338 pts)'
+                },
+                {
+                    mission: 'Week 03 · Mission ID F37D1B24B',
+                    standing: '4/4 Solved · Top 3% Weekly (Best)',
+                    board: 'Rank #2 · 1,525 pts (13 solves)',
+                    certSrc: 'Certificates/Knowhere ctf/week3.png',
+                    certFilename: 'week3.png',
+                    certTitle: 'KnowWhere CTF – Week 03 Certificate (4/4 Solved · Top 3% Best Rank)',
+                    boardSrc: 'Certificates/Knowhere ctf/=w3 leaderboard.png',
+                    boardFilename: '=w3 leaderboard.png',
+                    boardTitle: 'KnowWhere CTF – Week 03 Leaderboard (AlphaX #2 · 1,525 pts)'
+                },
+                {
+                    mission: 'Week 04 · Mission ID F47D1B24B',
+                    standing: '1/1 Solved · Top 5% Weekly',
+                    board: 'Rank #2 · 1,547 pts (13 solves)',
+                    certSrc: 'Certificates/Knowhere ctf/week4.png',
+                    certFilename: 'week4.png',
+                    certTitle: 'KnowWhere CTF – Week 04 Certificate (1/1 Solved · Top 5%)',
+                    boardSrc: 'Certificates/Knowhere ctf/w4 leaderboard.png',
+                    boardFilename: 'w4 leaderboard.png',
+                    boardTitle: 'KnowWhere CTF – Week 04 Leaderboard (AlphaX #2 · 1,547 pts)'
+                }
+            ];
+
+            // LetUsHack UI Wiring
+            let activeLetUsIdx = 0;
+            const lhButtons = document.querySelectorAll('[data-letushack-idx]');
+            const lhImg = document.getElementById('letushack-preview-img');
+            const lhFilename = document.getElementById('letushack-preview-filename');
+            const lhCard = document.getElementById('letushack-preview-card');
+            const lhOpenBtn = document.getElementById('letushack-open-gallery-btn');
+
+            function setLetUsHackIndex(idx) {
+                activeLetUsIdx = idx;
+                const item = letushackItems[idx];
+                lhImg.src = item.src;
+                lhImg.alt = item.title;
+                lhFilename.textContent = item.filename;
+                lhButtons.forEach((btn, bIdx) => btn.classList.toggle('active', bIdx === idx));
+            }
+
+            lhButtons.forEach((btn) => {
+                btn.addEventListener('click', () => setLetUsHackIndex(Number(btn.dataset.letushackIdx)));
+            });
+
+            // KnowWhere UI Wiring
+            let activeWeekIdx = 2; // Default to Week 03 (Top 3% best rank)
+            const kwButtons = document.querySelectorAll('[data-week-idx]');
+            const kwMission = document.getElementById('kw-active-mission');
+            const kwStanding = document.getElementById('kw-active-standing');
+            const kwBoard = document.getElementById('kw-active-board');
+            const kwCertImg = document.getElementById('kw-cert-img');
+            const kwCertFilename = document.getElementById('kw-cert-filename');
+            const kwBoardImg = document.getElementById('kw-board-img');
+            const kwBoardFilename = document.getElementById('kw-board-filename');
+            const kwCertCard = document.getElementById('kw-cert-card');
+            const kwBoardCard = document.getElementById('kw-board-card');
+
+            function setKnowWhereWeek(idx) {
+                activeWeekIdx = idx;
+                const wk = knowwhereWeeks[idx];
+                kwMission.textContent = wk.mission;
+                kwStanding.textContent = wk.standing;
+                kwBoard.textContent = wk.board;
+                kwCertImg.src = wk.certSrc;
+                kwCertImg.alt = wk.certTitle;
+                kwCertFilename.textContent = wk.certFilename;
+                kwBoardImg.src = wk.boardSrc;
+                kwBoardImg.alt = wk.boardTitle;
+                kwBoardFilename.textContent = wk.boardFilename;
+                kwButtons.forEach((btn, bIdx) => btn.classList.toggle('active', bIdx === idx));
+            }
+
+            kwButtons.forEach((btn) => {
+                btn.addEventListener('click', () => setKnowWhereWeek(Number(btn.dataset.weekIdx)));
+            });
+
+            // Lightbox Controller
+            const modal = document.getElementById('ctf-lightbox');
+            const modalImg = document.getElementById('ctf-lightbox-img');
+            const modalCaption = document.getElementById('ctf-lightbox-caption');
+            const modalClose = document.getElementById('ctf-lightbox-close');
+            const modalPrev = document.getElementById('ctf-lightbox-prev');
+            const modalNext = document.getElementById('ctf-lightbox-next');
+            const modalZoom = document.getElementById('ctf-lightbox-zoom');
+
+            let galleryList = [];
+            let galleryIndex = 0;
+
+            function renderLightboxSlide() {
+                const current = galleryList[galleryIndex];
+                if (!current) return;
+                modalImg.classList.remove('zoomed');
+                modalImg.src = current.src;
+                modalImg.alt = current.title;
+                const prefix = galleryList.length > 1 ? `[${galleryIndex + 1} / ${galleryList.length}] ` : '';
+                modalCaption.textContent = prefix + current.title;
+                const showNav = galleryList.length > 1;
+                modalPrev.style.display = showNav ? 'inline-flex' : 'none';
+                modalNext.style.display = showNav ? 'inline-flex' : 'none';
+            }
+
+            function openLightbox(items, startIdx = 0) {
+                galleryList = items;
+                galleryIndex = startIdx;
+                renderLightboxSlide();
+                modal.classList.add('active');
+                modal.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeLightbox() {
+                modal.classList.remove('active');
+                modal.setAttribute('aria-hidden', 'true');
+                modalImg.classList.remove('zoomed');
+                document.body.style.overflow = '';
+            }
+
+            if (lhCard) {
+                lhCard.addEventListener('click', () => openLightbox(letushackItems, activeLetUsIdx));
+            }
+            if (lhOpenBtn) {
+                lhOpenBtn.addEventListener('click', () => openLightbox(letushackItems, activeLetUsIdx));
+            }
+
+            const knowwhereGalleryAll = knowwhereWeeks.flatMap((w) => [
+                { src: w.certSrc, title: w.certTitle },
+                { src: w.boardSrc, title: w.boardTitle }
+            ]);
+
+            if (kwCertCard) {
+                kwCertCard.addEventListener('click', () => openLightbox(knowwhereGalleryAll, activeWeekIdx * 2));
+            }
+            if (kwBoardCard) {
+                kwBoardCard.addEventListener('click', () => openLightbox(knowwhereGalleryAll, activeWeekIdx * 2 + 1));
+            }
+
+            document.querySelectorAll('.single-cert-trigger').forEach((el) => {
+                el.addEventListener('click', () => {
+                    openLightbox([{
+                        src: el.getAttribute('data-cert-src'),
+                        title: el.getAttribute('data-cert-title') || 'Certificate Preview'
+                    }], 0);
+                });
+            });
+
+            modalPrev.addEventListener('click', () => {
+                if (galleryList.length <= 1) return;
+                galleryIndex = (galleryIndex - 1 + galleryList.length) % galleryList.length;
+                renderLightboxSlide();
+            });
+
+            modalNext.addEventListener('click', () => {
+                if (galleryList.length <= 1) return;
+                galleryIndex = (galleryIndex + 1) % galleryList.length;
+                renderLightboxSlide();
+            });
+
+            function toggleZoom() {
+                modalImg.classList.toggle('zoomed');
+            }
+
+            modalImg.addEventListener('click', toggleZoom);
+            modalZoom.addEventListener('click', toggleZoom);
+            modalClose.addEventListener('click', closeLightbox);
+
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal || e.target.classList.contains('lightbox-inner')) {
+                    closeLightbox();
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (!modal.classList.contains('active')) return;
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowLeft' && galleryList.length > 1) {
+                    galleryIndex = (galleryIndex - 1 + galleryList.length) % galleryList.length;
+                    renderLightboxSlide();
+                }
+                if (e.key === 'ArrowRight' && galleryList.length > 1) {
+                    galleryIndex = (galleryIndex + 1) % galleryList.length;
+                    renderLightboxSlide();
+                }
+            });
+        });
+    </script>
+
+    <!-- JavaScript File -->
+    <script src="script.js"></script>
+</body>
+
+</html>

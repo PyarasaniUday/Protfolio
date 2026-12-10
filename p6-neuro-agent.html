@@ -1,0 +1,1800 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="NeuroAgent (Project ID: G1498): Agentic AI-Based Intelligent EEG Assistive System automating EEG artifact detection, ICA-based analysis, and signal reconstruction using 1D-CNN and AI-assisted decision support.">
+    <meta name="keywords"
+        content="NeuroAgent, EEG, Artifact Detection, ICA, n8n, ICLabel, PSD, 1D-CNN, MNE-Python, Agentic AI, Workflow Automation, React, TypeScript, Node.js, Supabase">
+    <meta name="author" content="Pyarasani Uday Kumar">
+    <title>NeuroAgent | Major Project Case Study</title>
+
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Case Study Page Custom Styles (Aligned with Deepfake Reference) */
+        .case-study-hero {
+            padding-top: 140px;
+            padding-bottom: 50px;
+            text-align: center;
+            position: relative;
+            background: radial-gradient(circle at top, rgba(0, 240, 255, 0.06) 0%, transparent 70%);
+        }
+
+        .btn-back {
+            margin-bottom: 24px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--neon-cyan);
+            text-decoration: none;
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            transition: var(--transition-fast);
+        }
+
+        .btn-back:hover {
+            text-shadow: 0 0 8px var(--neon-cyan);
+            transform: translateX(-4px);
+        }
+
+        .hero-badges {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 20px 0 24px 0;
+        }
+
+        .hero-badge {
+            font-family: var(--font-heading);
+            font-weight: 600;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .prototype-notice {
+            max-width: 780px;
+            margin: 22px auto 0;
+            padding: 12px 18px;
+            border-radius: 10px;
+            background: rgba(0, 240, 255, 0.05);
+            border: 1px solid rgba(0, 240, 255, 0.22);
+            color: #cbd5e1;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .prototype-notice i {
+            color: var(--neon-cyan);
+        }
+
+        /* Team & Academic Metadata */
+        .project-meta-strip {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-top: 18px;
+        }
+
+        .meta-pill {
+            background: rgba(10, 11, 20, 0.65);
+            border: 1px solid rgba(0, 240, 255, 0.16);
+            border-radius: 10px;
+            padding: 8px 16px;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .meta-pill strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .meta-pill i {
+            color: var(--neon-cyan);
+        }
+
+        .team-members-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+            margin-top: 22px;
+        }
+
+        .team-member-card {
+            background: rgba(255, 255, 255, 0.015);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 10px;
+            padding: 18px 12px;
+            text-align: center;
+            font-family: var(--font-heading);
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text-primary);
+            transition: var(--transition-smooth);
+        }
+
+        .team-member-card:hover {
+            background: rgba(0, 240, 255, 0.03);
+            border-color: rgba(0, 240, 255, 0.25);
+            box-shadow: 0 6px 16px rgba(0, 240, 255, 0.06);
+            transform: translateY(-3px);
+        }
+
+        .team-member-card i {
+            color: var(--neon-cyan);
+            margin-bottom: 8px;
+            font-size: 1.2rem;
+            text-shadow: 0 0 5px rgba(0, 240, 255, 0.4);
+            display: block;
+        }
+
+        /* Problem Statement styles */
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-top: 28px;
+        }
+
+        .problem-card {
+            background: rgba(239, 68, 68, 0.02);
+            border: 1px solid rgba(239, 68, 68, 0.12);
+            border-radius: 12px;
+            padding: 24px;
+            transition: var(--transition-smooth);
+            height: 100%;
+        }
+
+        .problem-card:hover {
+            border-color: rgba(239, 68, 68, 0.35);
+            box-shadow: 0 8px 25px rgba(239, 68, 68, 0.08);
+            transform: translateY(-3px);
+        }
+
+        .problem-icon {
+            font-size: 1.45rem;
+            color: #ef4444;
+            margin-bottom: 12px;
+            text-shadow: 0 0 8px rgba(239, 68, 68, 0.3);
+        }
+
+        /* Objectives Grid */
+        .objectives-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .objective-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 18px 20px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(0, 240, 255, 0.1);
+            transition: var(--transition-smooth);
+            height: 100%;
+        }
+
+        .objective-card:hover {
+            border-color: rgba(0, 240, 255, 0.32);
+            background: rgba(0, 240, 255, 0.035);
+            transform: translateY(-3px);
+        }
+
+        .objective-card i {
+            color: var(--neon-cyan);
+            margin-top: 3px;
+            flex-shrink: 0;
+        }
+
+        /* Architecture Split & Layers */
+        .architecture-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 36px;
+            margin-top: 30px;
+            align-items: start;
+        }
+
+        @media (max-width: 992px) {
+            .architecture-split {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .architecture-layers {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .arch-layer-card {
+            background: rgba(10, 11, 20, 0.55);
+            border: 1px solid rgba(0, 240, 255, 0.14);
+            border-radius: 12px;
+            padding: 15px 18px;
+            transition: var(--transition-smooth);
+        }
+
+        .arch-layer-card:hover {
+            border-color: rgba(0, 240, 255, 0.4);
+            box-shadow: 0 6px 18px rgba(0, 240, 255, 0.08);
+            transform: translateX(3px);
+        }
+
+        .arch-layer-label {
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            color: var(--neon-cyan);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .arch-layer-val {
+            font-family: var(--font-heading);
+            font-size: 0.98rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .extension-callout {
+            margin-top: 24px;
+            padding: 18px 22px;
+            border-radius: 12px;
+            background: rgba(245, 158, 11, 0.05);
+            border: 1px solid rgba(245, 158, 11, 0.25);
+            color: var(--text-secondary);
+            font-size: 0.93rem;
+            line-height: 1.6;
+        }
+
+        .extension-callout strong {
+            color: #fbbf24;
+        }
+
+        .status-pill {
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 2px 9px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .status-pill-implemented {
+            background: rgba(16, 185, 129, 0.12);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .status-pill-proposed {
+            background: rgba(245, 158, 11, 0.12);
+            color: #fbbf24;
+            border: 1px dashed rgba(245, 158, 11, 0.45);
+        }
+
+        .arch-layer-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 4px;
+        }
+
+        .arch-layer-header .arch-layer-label {
+            margin-bottom: 0;
+        }
+
+        .arch-layer-proposed {
+            background: rgba(245, 158, 11, 0.04);
+            border: 1px dashed rgba(245, 158, 11, 0.32);
+        }
+
+        .arch-layer-proposed:hover {
+            border-color: rgba(245, 158, 11, 0.65);
+            box-shadow: 0 6px 18px rgba(245, 158, 11, 0.1);
+        }
+
+        .arch-layer-proposed .arch-layer-label {
+            color: #fbbf24;
+        }
+
+        .pipeline-step-proposed {
+            background: rgba(245, 158, 11, 0.04);
+            border: 1px dashed rgba(245, 158, 11, 0.35);
+        }
+
+        .pipeline-step-proposed:hover {
+            background: rgba(245, 158, 11, 0.07);
+            border-color: rgba(245, 158, 11, 0.65);
+        }
+
+        .step-number-proposed {
+            border-color: #fbbf24;
+            color: #fbbf24;
+            box-shadow: 0 0 10px rgba(245, 158, 11, 0.45);
+            font-size: 0.62rem;
+        }
+
+        .feature-card-proposed {
+            border: 1px dashed rgba(245, 158, 11, 0.36);
+            background: linear-gradient(135deg, rgba(16, 14, 10, 0.72) 0%, rgba(245, 158, 11, 0.04) 100%);
+        }
+
+        .feature-card-proposed:hover {
+            border-color: rgba(245, 158, 11, 0.7);
+            box-shadow: 0 10px 28px rgba(245, 158, 11, 0.12);
+        }
+
+        .feature-icon-proposed {
+            background: rgba(245, 158, 11, 0.08);
+            border-color: rgba(245, 158, 11, 0.28);
+            box-shadow: 0 0 10px rgba(245, 158, 11, 0.14);
+        }
+
+        /* Pipeline Styles */
+        .pipeline-container {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            position: relative;
+            padding-left: 35px;
+            margin: 34px 0;
+        }
+
+        .pipeline-container::before {
+            content: '';
+            position: absolute;
+            left: 12px;
+            top: 0;
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--neon-cyan) 0%, var(--neon-blue) 55%, transparent 100%);
+            box-shadow: 0 0 8px rgba(0, 240, 255, 0.3);
+        }
+
+        .pipeline-step {
+            position: relative;
+            background: rgba(255, 255, 255, 0.015);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 12px;
+            padding: 18px 22px;
+            transition: var(--transition-smooth);
+        }
+
+        .pipeline-step:hover {
+            background: rgba(0, 240, 255, 0.025);
+            border-color: rgba(0, 240, 255, 0.28);
+            transform: translateX(4px);
+        }
+
+        .step-number {
+            position: absolute;
+            left: -35px;
+            top: 18px;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: var(--bg-base);
+            border: 2px solid var(--neon-cyan);
+            box-shadow: 0 0 10px var(--neon-cyan);
+            color: var(--neon-cyan);
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .pipeline-step h4 {
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            margin-bottom: 5px;
+        }
+
+        .pipeline-step p {
+            font-size: 0.94rem;
+            color: var(--text-secondary);
+            line-height: 1.55;
+            margin: 0;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .feature-item-card {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            height: 100%;
+            padding: 24px;
+        }
+
+        .feature-icon-wrapper {
+            width: 44px;
+            height: 44px;
+            border-radius: 8px;
+            background: rgba(0, 240, 255, 0.05);
+            border: 1px solid rgba(0, 240, 255, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--neon-cyan);
+            box-shadow: 0 0 10px rgba(0, 240, 255, 0.1);
+        }
+
+        /* Results & Metrics Section */
+        .metrics-highlight-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+            margin-top: 28px;
+        }
+
+        .metric-hero-card {
+            text-align: center;
+            padding: 30px 22px;
+            border-color: rgba(0, 240, 255, 0.34);
+            background: linear-gradient(135deg, rgba(10, 14, 28, 0.8) 0%, rgba(0, 240, 255, 0.06) 100%);
+            box-shadow: 0 10px 30px rgba(0, 240, 255, 0.1);
+        }
+
+        .metric-hero-value {
+            font-family: var(--font-heading);
+            font-size: clamp(2.2rem, 4vw, 3rem);
+            font-weight: 700;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 16px rgba(0, 240, 255, 0.4);
+            line-height: 1.1;
+            margin-bottom: 8px;
+        }
+
+        .metric-hero-label {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--text-primary);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .dataset-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .dataset-stat-box {
+            padding: 18px 16px;
+            border-radius: 12px;
+            background: rgba(10, 11, 20, 0.6);
+            border: 1px solid rgba(0, 240, 255, 0.14);
+            text-align: center;
+            transition: var(--transition-fast);
+        }
+
+        .dataset-stat-box:hover {
+            border-color: rgba(0, 240, 255, 0.35);
+            transform: translateY(-2px);
+        }
+
+        .dataset-stat-num {
+            display: block;
+            font-family: var(--font-heading);
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .dataset-stat-lbl {
+            display: block;
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .split-bar-card {
+            margin-top: 20px;
+            padding: 22px 24px;
+        }
+
+        .split-bar-track {
+            display: flex;
+            width: 100%;
+            height: 12px;
+            border-radius: 999px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.05);
+            margin: 14px 0 12px;
+        }
+
+        .split-seg-train {
+            width: 69.05%;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-cyan));
+        }
+
+        .split-seg-val {
+            width: 14.28%;
+            background: #a855f7;
+        }
+
+        .split-seg-test {
+            width: 16.67%;
+            background: #10b981;
+        }
+
+        .split-legend {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        @media (max-width: 768px) {
+            .metrics-highlight-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .dataset-stats-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 480px) {
+            .dataset-stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Tech Stack Styles */
+        .tech-stack-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .tech-card-group {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            padding: 24px;
+        }
+
+        .tech-badge-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tech-badge-item {
+            font-family: var(--font-heading);
+            font-weight: 550;
+            font-size: 0.85rem;
+            padding: 8px 14px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid rgba(0, 240, 255, 0.12);
+            color: var(--text-primary);
+            transition: var(--transition-fast);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tech-badge-item:hover {
+            color: var(--neon-cyan);
+            border-color: var(--border-glass-hover);
+            background: rgba(0, 240, 255, 0.04);
+            box-shadow: 0 0 12px rgba(0, 240, 255, 0.12);
+            transform: translateY(-2px);
+        }
+
+        .tech-stack-svg {
+            width: 18px;
+            height: 18px;
+            object-fit: contain;
+            display: block;
+        }
+
+        /* Browser Mockup & Lightbox */
+        .browser-mockup {
+            background: #090b11;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            box-shadow: 0 20px 45px rgba(0, 240, 255, 0.08), 0 0 20px rgba(0, 0, 0, 0.8);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition-smooth);
+        }
+
+        .browser-mockup:hover {
+            border-color: rgba(0, 240, 255, 0.3);
+            box-shadow: 0 25px 50px rgba(0, 240, 255, 0.15);
+        }
+
+        .browser-header {
+            background: rgba(255, 255, 255, 0.02);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .browser-dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .browser-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .browser-dot.red {
+            background: #ff5f56;
+        }
+
+        .browser-dot.yellow {
+            background: #ffbd2e;
+        }
+
+        .browser-dot.green {
+            background: #27c93f;
+        }
+
+        .browser-address {
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 6px;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            padding: 4px 16px;
+            width: 55%;
+            text-align: center;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .browser-body {
+            position: relative;
+            overflow: hidden;
+            background: #0b0e17;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+        }
+
+        .browser-img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            border-radius: 6px;
+            transition: transform 0.6s ease;
+        }
+
+        .browser-mockup:hover .browser-img {
+            transform: scale(1.02);
+        }
+
+        /* Video Embeds Grid */
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+            margin-top: 26px;
+        }
+
+        @media (max-width: 900px) {
+            .videos-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .video-card {
+            padding: 0;
+            overflow: hidden;
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .video-thumb-box {
+            aspect-ratio: 16 / 9;
+            width: 100%;
+            background: #05070d;
+            overflow: hidden;
+        }
+
+        .video-card-meta {
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        /* Lightbox modal */
+        .lightbox-modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(3, 3, 6, 0.96);
+            backdrop-filter: blur(12px);
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .lightbox-modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .lightbox-content {
+            max-width: 92%;
+            max-height: 85%;
+            border: 2px solid rgba(0, 240, 255, 0.35);
+            border-radius: 12px;
+            box-shadow: 0 0 35px rgba(0, 240, 255, 0.25);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+            background: #fff;
+        }
+
+        .lightbox-modal.active .lightbox-content {
+            transform: scale(1);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            font-size: 2rem;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .lightbox-close:hover {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 8px var(--neon-cyan);
+        }
+
+        .lightbox-caption {
+            position: absolute;
+            bottom: 24px;
+            max-width: 90%;
+            color: var(--text-secondary);
+            font-family: var(--font-heading);
+            font-size: 0.95rem;
+            text-align: center;
+            background: rgba(10, 11, 20, 0.85);
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Interactive Canvas Particle Background -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Sticky Navigation Bar -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="index.html#home" class="logo" aria-label="Home">
+                <span>&lt;/&gt;</span> Uday Kumar
+            </a>
+
+            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle Navigation Menu" aria-controls="nav-links"
+                aria-expanded="false">
+                <i class="fa-solid fa-bars-staggered"></i>
+            </button>
+
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#skills">Skills</a></li>
+                <li><a href="index.html#projects" class="active">Projects</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Details Section -->
+        <section class="case-study-hero">
+            <div class="container">
+                <div>
+                    <a href="index.html#projects" class="btn-back">
+                        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                        <span>Back to Portfolio</span>
+                    </a>
+                </div>
+
+                <div class="hero-welcome" style="margin: 0 auto 18px;">
+                    <span class="hero-status-dot" aria-hidden="true"></span>
+                    <span>Project ID: G1498 // Major Project Case Study</span>
+                </div>
+
+                <h1 class="hero-title text-neon-glow" style="font-size: clamp(2rem, 4.2vw, 3.35rem); max-width: 920px; margin: 0 auto;">
+                    NeuroAgent: Agentic AI-Based Intelligent EEG Assistive System
+                </h1>
+
+                <p class="hero-tagline" style="margin: 18px auto 0; max-width: 720px;">
+                    An intelligent EEG signal-processing system designed to automate artifact detection, ICA-based
+                    analysis and EEG signal reconstruction using AI-assisted decision support.
+                </p>
+
+                <div class="hero-badges">
+                    <span class="hero-badge"
+                        style="background: rgba(0, 240, 255, 0.14); color: var(--neon-cyan); border: 1px solid rgba(0, 240, 255, 0.35);">Major
+                        Project</span>
+                    <span class="hero-badge"
+                        style="background: rgba(112, 0, 255, 0.15); color: #a855f7; border: 1px solid rgba(112, 0, 255, 0.3);">Agentic
+                        AI</span>
+                    <span class="hero-badge"
+                        style="background: rgba(0, 240, 255, 0.1); color: var(--neon-cyan); border: 1px solid rgba(0, 240, 255, 0.25);">ICA</span>
+                    <span class="hero-badge"
+                        style="background: rgba(236, 72, 153, 0.15); color: #ec4899; border: 1px solid rgba(236, 72, 153, 0.3);">n8n</span>
+                    <span class="hero-badge"
+                        style="background: rgba(0, 114, 255, 0.15); color: #3b82f6; border: 1px solid rgba(0, 114, 255, 0.3);">1D-CNN</span>
+                </div>
+
+                <div class="prototype-notice">
+                    <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                    <span><strong>Research &amp; Educational Prototype:</strong> Built as an academic EEG preprocessing
+                        assistive platform and is <strong>not a medical diagnostic device</strong>.</span>
+                </div>
+
+                <!-- Team & College Metadata -->
+                <div style="max-width: 900px; margin: 32px auto 0; text-align: center;">
+                    <p
+                        style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px;">
+                        <i class="fa-solid fa-users" style="color: var(--neon-cyan); margin-right: 6px;"></i> Project
+                        Team &amp; Academic Details
+                    </p>
+
+                    <div class="project-meta-strip">
+                        <span class="meta-pill"><i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i> Mentor:
+                            <strong>Dr. Shilpa</strong></span>
+                        <span class="meta-pill"><i class="fa-solid fa-building-columns" aria-hidden="true"></i> College:
+                            <strong>Keshav Memorial College of Engineering</strong></span>
+                        <span class="meta-pill"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i> Academic
+                            Year: <strong>2026–2027</strong></span>
+                    </div>
+
+                    <div class="team-members-grid">
+                        <div class="team-member-card">
+                            <i class="fa-solid fa-user-graduate" aria-hidden="true"></i>
+                            P. Uday Kumar
+                        </div>
+                        <div class="team-member-card">
+                            <i class="fa-solid fa-user-graduate" aria-hidden="true"></i>
+                            N. Sai Harika
+                        </div>
+                        <div class="team-member-card">
+                            <i class="fa-solid fa-user-graduate" aria-hidden="true"></i>
+                            A. Karthikeshwar
+                        </div>
+                        <div class="team-member-card">
+                            <i class="fa-solid fa-user-graduate" aria-hidden="true"></i>
+                            D. Ekshitha
+                        </div>
+                        <div class="team-member-card">
+                            <i class="fa-solid fa-user-graduate" aria-hidden="true"></i>
+                            N. Uday Kiran
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 1. Project Overview -->
+        <section id="overview" style="padding-top: 20px; padding-bottom: 40px;">
+            <div class="container">
+                <div class="glass-panel reveal" style="max-width: 900px; margin: 0 auto;">
+                    <h2 class="section-title" style="font-size: 1.75rem; margin-bottom: 24px;"><span>01.</span> Project
+                        Overview</h2>
+                    <p style="color: var(--text-secondary); font-size: 1.04rem; line-height: 1.8; margin-bottom: 18px;">
+                        Electroencephalography (EEG) records electrical activity from the human brain. However, raw EEG
+                        recordings frequently contain unwanted artifacts caused by eye movements, muscle activity,
+                        cardiac signals, and environmental interference.
+                    </p>
+                    <p style="color: var(--text-secondary); font-size: 1.04rem; line-height: 1.8; margin-bottom: 18px;">
+                        <strong>NeuroAgent</strong> aims to simplify EEG preprocessing through an integrated platform
+                        that supports signal filtering, <strong>Independent Component Analysis (ICA)</strong>, artifact
+                        classification, evidence-based decisions, and clean EEG reconstruction.
+                    </p>
+                    <p style="color: var(--text-secondary); font-size: 1.04rem; line-height: 1.8; margin: 0;">
+                        It provides an organized workspace for EEG analysis, visualization, and quality review. Designed
+                        strictly as a <strong>research and educational prototype</strong>, NeuroAgent assists users in
+                        exploring EEG preprocessing workflows and is <strong>not a medical diagnostic device</strong>.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Problem Statement -->
+        <section id="problem" style="padding: 40px 0;">
+            <div class="container">
+                <div style="max-width: 900px; margin: 0 auto;">
+                    <h2 class="section-title reveal"><span>02.</span> Problem Statement</h2>
+                    <p style="color: var(--text-secondary); font-size: 1.04rem; line-height: 1.7; margin-bottom: 10px;">
+                        Working with raw multi-channel EEG recordings presents recurring preprocessing challenges that
+                        slow down research workflows and introduce variability:
+                    </p>
+
+                    <div class="problem-grid">
+                        <div class="problem-card reveal">
+                            <i class="fa-solid fa-wave-square problem-icon" aria-hidden="true"></i>
+                            <h3 style="font-family: var(--font-heading); font-size: 1.1rem; margin-bottom: 8px;">
+                                Artifacts &amp; Noise</h3>
+                            <p style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.55;">Raw EEG
+                                signals contain unwanted artifacts and noise from ocular, muscular, cardiac, and line
+                                interference.</p>
+                        </div>
+
+                        <div class="problem-card reveal reveal-delay-1">
+                            <i class="fa-solid fa-hourglass-half problem-icon" aria-hidden="true"></i>
+                            <h3 style="font-family: var(--font-heading); font-size: 1.1rem; margin-bottom: 8px;">Manual
+                                Inspection Overhead</h3>
+                            <p style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.55;">Manual
+                                artifact identification requires significant time and specialized domain knowledge.</p>
+                        </div>
+
+                        <div class="problem-card reveal reveal-delay-2">
+                            <i class="fa-solid fa-triangle-exclamation problem-icon" aria-hidden="true"></i>
+                            <h3 style="font-family: var(--font-heading); font-size: 1.1rem; margin-bottom: 8px;">
+                                Degraded Analysis Quality</h3>
+                            <p style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.55;">Residual
+                                artifacts can distort spectral features and affect the quality of downstream EEG
+                                analysis.</p>
+                        </div>
+
+                        <div class="problem-card reveal">
+                            <i class="fa-solid fa-sliders problem-icon" aria-hidden="true"></i>
+                            <h3 style="font-family: var(--font-heading); font-size: 1.1rem; margin-bottom: 8px;">
+                                Inconsistent Decisions</h3>
+                            <p style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.55;">
+                                Inconsistent manual preprocessing decisions can affect signal reconstruction quality
+                                across recordings.</p>
+                        </div>
+
+                        <div class="problem-card reveal reveal-delay-1">
+                            <i class="fa-solid fa-gears problem-icon" aria-hidden="true"></i>
+                            <h3 style="font-family: var(--font-heading); font-size: 1.1rem; margin-bottom: 8px;">Need for
+                                Guided Automation</h3>
+                            <p style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.55;">An
+                                organized AI-assisted workflow can improve preprocessing efficiency, transparency, and
+                                consistency.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Objectives -->
+        <section id="objectives" style="padding: 40px 0;">
+            <div class="container">
+                <div style="max-width: 900px; margin: 0 auto;">
+                    <h2 class="section-title reveal"><span>03.</span> Objectives</h2>
+
+                    <div class="objectives-grid">
+                        <div class="objective-card reveal">
+                            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                            <span>Automate EEG signal preprocessing from raw EDF ingestion to filtering.</span>
+                        </div>
+                        <div class="objective-card reveal reveal-delay-1">
+                            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                            <span>Identify unwanted ocular, muscle, and noise artifacts in EEG channels.</span>
+                        </div>
+                        <div class="objective-card reveal reveal-delay-2">
+                            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                            <span>Perform Independent Component Analysis (ICA) decomposition.</span>
+                        </div>
+                        <div class="objective-card reveal">
+                            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                            <span>Analyze independent components using multi-modal signal evidence.</span>
+                        </div>
+                        <div class="objective-card reveal reveal-delay-1">
+                            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                            <span>Support confidence-based artifact decisions (KEEP, REMOVE, REVIEW).</span>
+                        </div>
+                        <div class="objective-card reveal reveal-delay-2">
+                            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                            <span>Reconstruct cleaner EEG signals after artifact component removal.</span>
+                        </div>
+                        <div class="objective-card reveal">
+                            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                            <span>Provide an interactive dashboard for EEG analysis and quality review.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. System Architecture -->
+        <section id="architecture" style="padding: 40px 0;">
+            <div class="container">
+                <div style="max-width: 900px; margin: 0 auto;">
+                    <h2 class="section-title reveal"><span>04.</span> System Architecture</h2>
+                    <p style="color: var(--text-secondary); margin-bottom: 24px; line-height: 1.7;">
+                        NeuroAgent combines a modern web interface, API service layer, and Python EEG signal-processing
+                        pipeline. Click the architecture schematic to inspect the full-resolution diagram:
+                    </p>
+
+                    <div class="architecture-split">
+                        <!-- Left: Structured Architecture Components -->
+                        <div class="architecture-layers reveal">
+                            <div class="arch-layer-card">
+                                <div class="arch-layer-header">
+                                    <span class="arch-layer-label"><i class="fa-solid fa-display"></i> Frontend</span>
+                                    <span class="status-pill status-pill-implemented">Implemented</span>
+                                </div>
+                                <div class="arch-layer-val">React + TypeScript</div>
+                            </div>
+                            <div class="arch-layer-card">
+                                <div class="arch-layer-header">
+                                    <span class="arch-layer-label"><i class="fa-solid fa-server"></i> Backend</span>
+                                    <span class="status-pill status-pill-implemented">Implemented</span>
+                                </div>
+                                <div class="arch-layer-val">Node.js</div>
+                            </div>
+                            <div class="arch-layer-card">
+                                <div class="arch-layer-header">
+                                    <span class="arch-layer-label"><i class="fa-brands fa-python"></i> EEG Processing</span>
+                                    <span class="status-pill status-pill-implemented">Implemented</span>
+                                </div>
+                                <div class="arch-layer-val">Python, MNE-Python, NumPy &amp; SciPy</div>
+                            </div>
+                            <div class="arch-layer-card">
+                                <div class="arch-layer-header">
+                                    <span class="arch-layer-label"><i class="fa-solid fa-wave-square"></i> Signal Analysis</span>
+                                    <span class="status-pill status-pill-implemented">Implemented</span>
+                                </div>
+                                <div class="arch-layer-val">ICA, Power Spectral Density (PSD), ICLabel &amp; ALICE-style Analysis</div>
+                            </div>
+                            <div class="arch-layer-card">
+                                <div class="arch-layer-header">
+                                    <span class="arch-layer-label"><i class="fa-solid fa-brain"></i> Machine Learning</span>
+                                    <span class="status-pill status-pill-implemented">Implemented</span>
+                                </div>
+                                <div class="arch-layer-val">1D-CNN Artifact Classification</div>
+                            </div>
+                            <div class="arch-layer-card">
+                                <div class="arch-layer-header">
+                                    <span class="arch-layer-label"><i class="fa-solid fa-database"></i> Database</span>
+                                    <span class="status-pill status-pill-implemented">Implemented (Configurable)</span>
+                                </div>
+                                <div class="arch-layer-val">Supabase (where configured)</div>
+                            </div>
+                            <div class="arch-layer-card arch-layer-proposed">
+                                <div class="arch-layer-header">
+                                    <span class="arch-layer-label"><i class="fa-solid fa-diagram-next"></i> n8n Workflow Orchestration</span>
+                                    <span class="status-pill status-pill-proposed">Proposed Extension</span>
+                                </div>
+                                <div class="arch-layer-val">Node-based pipeline triggering, execution tracking &amp; retries</div>
+                            </div>
+                            <div class="arch-layer-card arch-layer-proposed">
+                                <div class="arch-layer-header">
+                                    <span class="arch-layer-label"><i class="fa-solid fa-list-check"></i> Automated Task Coordination</span>
+                                    <span class="status-pill status-pill-proposed">Proposed Extension</span>
+                                </div>
+                                <div class="arch-layer-val">Coordinated handoffs across preprocessing, ICA, analysis &amp; reconstruction</div>
+                            </div>
+                            <div class="arch-layer-card arch-layer-proposed">
+                                <div class="arch-layer-header">
+                                    <span class="arch-layer-label"><i class="fa-solid fa-robot"></i> Agentic Workflow Integration</span>
+                                    <span class="status-pill status-pill-proposed">Proposed Extension</span>
+                                </div>
+                                <div class="arch-layer-val">Closed-loop agentic workflow routing &amp; LLM-assisted reasoning</div>
+                            </div>
+                        </div>
+
+                        <!-- Right: Actual Architecture Diagram -->
+                        <div class="browser-mockup reveal reveal-delay-1 gallery-trigger" style="cursor: pointer;"
+                            src="Project_Images/Neuro_Agent/Architecture images.png"
+                            alt="NeuroAgent System Architecture Diagram illustrating EEG Data Input, Preprocessing, ICA Decomposition, Multi-Modal IC Analysis, 1D-CNN Artifact Classifier, Reconstruction, and Quality Assessment (with n8n and LLM reasoning shown as proposed conceptual extensions).">
+                            <div class="browser-header">
+                                <div class="browser-dots">
+                                    <span class="browser-dot red"></span>
+                                    <span class="browser-dot yellow"></span>
+                                    <span class="browser-dot green"></span>
+                                </div>
+                                <div class="browser-address">neuroagent_architecture.png</div>
+                                <div style="font-size: 0.78rem; color: var(--neon-cyan); white-space: nowrap;">
+                                    <i class="fa-solid fa-magnifying-glass-plus"></i> Click to Zoom
+                                </div>
+                            </div>
+                            <div class="browser-body" style="min-height: 360px;">
+                                <img src="Project_Images/Neuro_Agent/Architecture images.png"
+                                    alt="NeuroAgent System Architecture Diagram" class="browser-img">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="extension-callout reveal">
+                        <i class="fa-solid fa-flask" style="color: #fbbf24; margin-right: 6px;" aria-hidden="true"></i>
+                        <strong>Implemented Scope vs. Proposed Extensions:</strong> While the conceptual diagram
+                        illustrates <strong>n8n workflow orchestration</strong> and <strong>LLM-based natural-language
+                            reasoning</strong>, those components are documented in the final project report as
+                        <strong>proposed future extensions</strong> rather than completed implementations. The
+                        implemented platform executes deterministic Python/MNE preprocessing, ICA decomposition,
+                        ICLabel/PSD/ALICE-style component analysis, 1D-CNN artifact classification, confidence-based
+                        evidence fusion, EEG reconstruction, and quality review.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. EEG Processing Workflow -->
+        <section id="pipeline" style="padding: 40px 0;">
+            <div class="container">
+                <div style="max-width: 900px; margin: 0 auto;">
+                    <h2 class="section-title reveal"><span>05.</span> EEG Processing Workflow</h2>
+                    <p style="color: var(--text-secondary); margin-bottom: 20px; line-height: 1.7;">
+                        End-to-end 9-stage implemented signal processing pipeline from raw EDF upload to reconstructed
+                        EEG quality review, alongside the proposed <strong>n8n Workflow Orchestration</strong> layer for
+                        automated step coordination:
+                    </p>
+
+                    <div class="pipeline-container">
+                        <div class="pipeline-step reveal">
+                            <div class="step-number">1</div>
+                            <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 5px;">
+                                <h4 style="margin-bottom: 0;">EEG Data Upload</h4>
+                                <span class="status-pill status-pill-implemented">Implemented</span>
+                            </div>
+                            <p>Load raw multi-channel EDF recordings into the analysis workspace.</p>
+                        </div>
+                        <div class="pipeline-step pipeline-step-proposed reveal reveal-delay-1">
+                            <div class="step-number step-number-proposed">n8n</div>
+                            <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 5px;">
+                                <h4 style="margin-bottom: 0;">n8n Workflow Orchestration</h4>
+                                <span class="status-pill status-pill-proposed">Proposed Extension</span>
+                            </div>
+                            <p>Intended to coordinate backend EEG processing steps in sequence, automate workflow
+                                execution between preprocessing, ICA, analysis, and reconstruction stages, and manage
+                                iterative re-runs and execution logs. In the current implemented prototype, the 9-stage
+                                pipeline runs directly via the Node.js and Python services.</p>
+                        </div>
+                        <div class="pipeline-step reveal reveal-delay-1">
+                            <div class="step-number">2</div>
+                            <h4>Preprocessing</h4>
+                            <p>Prepare raw EEG signals, configure montage/channel layout, and standardize signal inputs.</p>
+                        </div>
+                        <div class="pipeline-step reveal reveal-delay-2">
+                            <div class="step-number">3</div>
+                            <h4>Filtering</h4>
+                            <p>Apply signal filtering to reduce unwanted low-frequency drift, high-frequency noise, and
+                                powerline interference.</p>
+                        </div>
+                        <div class="pipeline-step reveal">
+                            <div class="step-number">4</div>
+                            <h4>ICA Decomposition</h4>
+                            <p>Separate mixed channel recordings into statistically Independent Components (ICs).</p>
+                        </div>
+                        <div class="pipeline-step reveal reveal-delay-1">
+                            <div class="step-number">5</div>
+                            <h4>Component Analysis</h4>
+                            <p>Examine independent components using ICLabel probabilities, Power Spectral Density (PSD),
+                                and ALICE-style artifact analysis.</p>
+                        </div>
+                        <div class="pipeline-step reveal reveal-delay-2">
+                            <div class="step-number">6</div>
+                            <h4>Evidence Fusion</h4>
+                            <p>Combine available signal, spectral, and 1D-CNN component evidence into a unified
+                                assessment.</p>
+                        </div>
+                        <div class="pipeline-step reveal">
+                            <div class="step-number">7</div>
+                            <h4>Artifact Decision</h4>
+                            <p>Generate confidence-based <strong>KEEP</strong>, <strong>REMOVE</strong>, or
+                                <strong>REVIEW</strong> recommendations for each component.</p>
+                        </div>
+                        <div class="pipeline-step reveal reveal-delay-1">
+                            <div class="step-number">8</div>
+                            <h4>Signal Reconstruction</h4>
+                            <p>Reconstruct cleaner EEG signals after artifact component exclusion while preserving
+                                neural activity.</p>
+                        </div>
+                        <div class="pipeline-step reveal reveal-delay-2">
+                            <div class="step-number">9</div>
+                            <h4>Quality Review</h4>
+                            <p>Examine the processed EEG output, before-vs-after signal comparisons, and session summary
+                                metrics.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Key Features -->
+        <section id="features" style="padding: 40px 0;">
+            <div class="container">
+                <div style="max-width: 900px; margin: 0 auto;">
+                    <h2 class="section-title reveal"><span>06.</span> Key Features</h2>
+
+                    <div class="features-grid">
+                        <div class="glass-panel feature-item-card reveal">
+                            <div class="feature-icon-wrapper"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i></div>
+                            <h3 style="font-family: var(--font-heading); font-size: 1.15rem;">EEG Dashboard</h3>
+                            <p style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.55; margin: 0;">
+                                Organized interactive workspace to manage uploads, inspect pipeline stages, and review
+                                artifact outputs.</p>
+                        </div>
+
+                        <div class="glass-panel feature-item-card reveal reveal-delay-1">
+                            <div class="feature-icon-wrapper"><i class="fa-solid fa-file-arrow-up" aria-hidden="true"></i></div>
+                            <h3 style="font-family: var(--font-heading); font-size: 1.15rem;">EDF File Upload</h3>
+                            <p style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.55; margin: 0;">
+                                Supports ingesting European Data Format (EDF) EEG recordings directly into the processing
+                                workflow.</p>
+                        </div>
+
+                        <div class="glass-panel feature-item-card reveal reveal-delay-2">
+                            <div class="feature-icon-wrapper"><i class="fa-solid fa-magnifying-glass-chart" aria-hidden="true"></i></div>
+                            <h3 style="font-family: var(--font-heading); font-size: 1.15rem;">Channel Inspection</h3>
+                            <p style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.55; margin: 0;">
+                                Inspect multi-channel EEG traces, sampling metadata, and signal behavior before and after
+                                processing.</p>
+                        </div>
+
+                        <div class="glass-panel feature-item-card reveal">
+                            <div class="feature-icon-wrapper"><i class="fa-solid fa-filter" aria-hidden="true"></i></div>
+                            <h3 style="font-family: var(--font-heading); font-size: 1.15rem;">Signal Preprocessing</h3>
+                            <p style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.55; margin: 0;">
+                                Automated filtering and signal preparation using MNE-Python, NumPy, and SciPy routines.
+                            </p>
+                        </div>
+
+                        <div class="glass-panel feature-item-card reveal reveal-delay-1">
+                            <div class="feature-icon-wrapper"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></div>
+                            <h3 style="font-family: var(--font-heading); font-size: 1.15rem;">ICA Analysis</h3>
+                            <p style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.55; margin: 0;">
+                                Decomposes raw recordings into independent components with ICLabel and ALICE-style
+                                indicators.</p>
+                        </div>
+
+                        <div class="glass-panel feature-item-card reveal reveal-delay-2">
+                            <div class="feature-icon-wrapper"><i class="fa-solid fa-brain" aria-hidden="true"></i></div>
+                            <h3 style="font-family: var(--font-heading); font-size: 1.15rem;">Artifact Classification</h3>
+                            <p style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.55; margin: 0;">
+                                Uses a trained 1D-CNN model alongside signal evidence to classify artifact vs. neural
+                                components.</p>
+                        </div>
+
+                        <div class="glass-panel feature-item-card reveal">
+                            <div class="feature-icon-wrapper"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></div>
+                            <h3 style="font-family: var(--font-heading); font-size: 1.15rem;">Evidence Fusion</h3>
+                            <p style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.55; margin: 0;">
+                                Aggregates component probabilities and spectral cues across ICLabel, PSD, ALICE-style,
+                                and CNN outputs.</p>
+                        </div>
+
+                        <div class="glass-panel feature-item-card reveal reveal-delay-1">
+                            <div class="feature-icon-wrapper"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i></div>
+                            <h3 style="font-family: var(--font-heading); font-size: 1.15rem;">Confidence-Based Decisions</h3>
+                            <p style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.55; margin: 0;">
+                                Produces clear KEEP, REMOVE, or REVIEW recommendations so uncertain components can be
+                                inspected manually.</p>
+                        </div>
+
+                        <div class="glass-panel feature-item-card reveal reveal-delay-2">
+                            <div class="feature-icon-wrapper"><i class="fa-solid fa-wave-square" aria-hidden="true"></i></div>
+                            <h3 style="font-family: var(--font-heading); font-size: 1.15rem;">EEG Reconstruction</h3>
+                            <p style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.55; margin: 0;">
+                                Reconstructs cleaned EEG waveforms after removing selected artifact components.</p>
+                        </div>
+
+                        <div class="glass-panel feature-item-card reveal">
+                            <div class="feature-icon-wrapper"><i class="fa-solid fa-chart-area" aria-hidden="true"></i></div>
+                            <h3 style="font-family: var(--font-heading); font-size: 1.15rem;">Frequency Analysis</h3>
+                            <p style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.55; margin: 0;">
+                                Evaluates Power Spectral Density (PSD) profiles across EEG frequency bands to verify
+                                component behavior.</p>
+                        </div>
+
+                        <div class="glass-panel feature-item-card reveal reveal-delay-1">
+                            <div class="feature-icon-wrapper"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i></div>
+                            <h3 style="font-family: var(--font-heading); font-size: 1.15rem;">Quality Assessment</h3>
+                            <p style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.55; margin: 0;">
+                                Compares raw and reconstructed signal characteristics to evaluate artifact suppression
+                                quality.</p>
+                        </div>
+
+                        <div class="glass-panel feature-item-card reveal reveal-delay-2">
+                            <div class="feature-icon-wrapper"><i class="fa-solid fa-file-lines" aria-hidden="true"></i></div>
+                            <h3 style="font-family: var(--font-heading); font-size: 1.15rem;">Session Records and Reports</h3>
+                            <p style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.55; margin: 0;">
+                                Tracks processing summaries and stores session metadata in Supabase where configured.
+                            </p>
+                        </div>
+
+                        <div class="glass-panel feature-item-card feature-card-proposed reveal">
+                            <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+                                <div class="feature-icon-wrapper feature-icon-proposed">
+                                    <img src="https://cdn.simpleicons.org/n8n/EA4B71" alt="n8n workflow automation logo"
+                                        style="width: 22px; height: 22px; object-fit: contain;">
+                                </div>
+                                <span class="status-pill status-pill-proposed">Proposed Extension</span>
+                            </div>
+                            <h3 style="font-family: var(--font-heading); font-size: 1.15rem;">n8n Workflow Automation</h3>
+                            <p style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.55; margin: 0;">
+                                Designed to support automated workflow orchestration and coordination of EEG processing
+                                tasks through visual, node-based workflows.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Model Performance and Results -->
+        <section id="results" style="padding: 40px 0;">
+            <div class="container">
+                <div style="max-width: 900px; margin: 0 auto;">
+                    <h2 class="section-title reveal"><span>07.</span> Model Performance &amp; Results</h2>
+                    <p style="color: var(--text-secondary); font-size: 1.02rem; line-height: 1.7;">
+                        Reported evaluation results from the final project report for the 1D-CNN artifact classifier on
+                        the PhysioNet EEG Motor Movement/Imagery Dataset using subject-disjoint splits:
+                    </p>
+
+                    <!-- Highlighted Model Metrics -->
+                    <div class="metrics-highlight-grid">
+                        <div class="glass-panel metric-hero-card reveal">
+                            <div class="metric-hero-value">97.52%</div>
+                            <div class="metric-hero-label">1D-CNN Test Accuracy</div>
+                        </div>
+                        <div class="glass-panel metric-hero-card reveal reveal-delay-1">
+                            <div class="metric-hero-value">86.37%</div>
+                            <div class="metric-hero-label">Macro F1-Score</div>
+                        </div>
+                    </div>
+
+                    <!-- Dataset Scale & Held-Out Windows -->
+                    <div class="dataset-stats-grid">
+                        <div class="dataset-stat-box reveal">
+                            <span class="dataset-stat-num">588</span>
+                            <span class="dataset-stat-lbl">Processed Recordings</span>
+                        </div>
+                        <div class="dataset-stat-box reveal reveal-delay-1">
+                            <span class="dataset-stat-num">42</span>
+                            <span class="dataset-stat-lbl">Total Subjects</span>
+                        </div>
+                        <div class="dataset-stat-box reveal reveal-delay-2">
+                            <span class="dataset-stat-num">366,287</span>
+                            <span class="dataset-stat-lbl">Held-Out Testing Windows</span>
+                        </div>
+                    </div>
+
+                    <!-- Subject Split Visualization -->
+                    <div class="glass-panel split-bar-card reveal">
+                        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+                            <span style="font-family: var(--font-heading); font-weight: 600; color: var(--text-primary);">
+                                <i class="fa-solid fa-database" style="color: var(--neon-cyan); margin-right: 6px;"></i>
+                                Subject-Disjoint Dataset Split (42 Subjects)
+                            </span>
+                            <span style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--neon-cyan);">
+                                PhysioNet EEG Motor Movement/Imagery Dataset
+                            </span>
+                        </div>
+
+                        <div class="split-bar-track" aria-label="Dataset Split: 29 training, 6 validation, 7 testing subjects">
+                            <div class="split-seg-train" title="29 Training Subjects"></div>
+                            <div class="split-seg-val" title="6 Validation Subjects"></div>
+                            <div class="split-seg-test" title="7 Testing Subjects"></div>
+                        </div>
+
+                        <div class="split-legend">
+                            <span><i class="fa-solid fa-square" style="color: var(--neon-cyan); margin-right: 5px;"></i> 29 Training Subjects</span>
+                            <span><i class="fa-solid fa-square" style="color: #a855f7; margin-right: 5px;"></i> 6 Validation Subjects</span>
+                            <span><i class="fa-solid fa-square" style="color: #10b981; margin-right: 5px;"></i> 7 Testing Subjects</span>
+                        </div>
+                    </div>
+
+                    <div class="prototype-notice reveal" style="max-width: 100%; justify-content: flex-start; text-align: left; margin-top: 18px;">
+                        <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                        <span><strong>Evaluation Clarification:</strong> The reported <strong>97.52% accuracy</strong> and
+                            <strong>86.37% macro F1-score</strong> reflect the evaluation performance of the
+                            <strong>1D-CNN artifact classifier</strong> across 366,287 held-out testing windows and do
+                            <strong>not</strong> represent clinical diagnostic accuracy.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Technology Stack -->
+        <section id="tech-stack" style="padding: 40px 0;">
+            <div class="container">
+                <div style="max-width: 900px; margin: 0 auto;">
+                    <h2 class="section-title reveal"><span>08.</span> Technology Stack</h2>
+
+                    <div class="tech-stack-container">
+                        <!-- Frontend -->
+                        <div class="glass-panel tech-card-group reveal">
+                            <h3
+                                style="font-family: var(--font-heading); font-size: 1.1rem; color: var(--neon-cyan); border-bottom: 1px solid rgba(0,240,255,0.12); padding-bottom: 8px; margin: 0;">
+                                <i class="fa-solid fa-display"></i> Frontend
+                            </h3>
+                            <div class="tech-badge-list">
+                                <span class="tech-badge-item">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg"
+                                        alt="React logo" class="tech-stack-svg" loading="lazy">
+                                    React
+                                </span>
+                                <span class="tech-badge-item">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg"
+                                        alt="TypeScript logo" class="tech-stack-svg" loading="lazy">
+                                    TypeScript
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Backend -->
+                        <div class="glass-panel tech-card-group reveal reveal-delay-1">
+                            <h3
+                                style="font-family: var(--font-heading); font-size: 1.1rem; color: var(--neon-cyan); border-bottom: 1px solid rgba(0,240,255,0.12); padding-bottom: 8px; margin: 0;">
+                                <i class="fa-solid fa-server"></i> Backend
+                            </h3>
+                            <div class="tech-badge-list">
+                                <span class="tech-badge-item">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg"
+                                        alt="Node.js logo" class="tech-stack-svg" loading="lazy">
+                                    Node.js
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Programming & Processing -->
+                        <div class="glass-panel tech-card-group reveal reveal-delay-2">
+                            <h3
+                                style="font-family: var(--font-heading); font-size: 1.1rem; color: var(--neon-cyan); border-bottom: 1px solid rgba(0,240,255,0.12); padding-bottom: 8px; margin: 0;">
+                                <i class="fa-solid fa-code"></i> Programming &amp; Processing
+                            </h3>
+                            <div class="tech-badge-list">
+                                <span class="tech-badge-item">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg"
+                                        alt="Python logo" class="tech-stack-svg" loading="lazy">
+                                    Python
+                                </span>
+                                <span class="tech-badge-item">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/numpy/numpy-original.svg"
+                                        alt="NumPy logo" class="tech-stack-svg" loading="lazy">
+                                    NumPy
+                                </span>
+                                <span class="tech-badge-item">
+                                    <img src="https://cdn.simpleicons.org/scipy/8CAAE6"
+                                        alt="SciPy logo" class="tech-stack-svg" loading="lazy">
+                                    SciPy
+                                </span>
+                                <span class="tech-badge-item">
+                                    <i class="fa-solid fa-wave-square" style="color: var(--neon-cyan);" aria-hidden="true"></i>
+                                    MNE-Python
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- AI & Signal Analysis -->
+                        <div class="glass-panel tech-card-group reveal">
+                            <h3
+                                style="font-family: var(--font-heading); font-size: 1.1rem; color: var(--neon-cyan); border-bottom: 1px solid rgba(0,240,255,0.12); padding-bottom: 8px; margin: 0;">
+                                <i class="fa-solid fa-brain"></i> AI &amp; Signal Analysis
+                            </h3>
+                            <div class="tech-badge-list">
+                                <span class="tech-badge-item"><i class="fa-solid fa-diagram-project" style="color: var(--neon-cyan);"></i> ICA</span>
+                                <span class="tech-badge-item"><i class="fa-solid fa-tags" style="color: #a855f7;"></i> ICLabel</span>
+                                <span class="tech-badge-item"><i class="fa-solid fa-chart-area" style="color: #3b82f6;"></i> PSD</span>
+                                <span class="tech-badge-item"><i class="fa-solid fa-brain" style="color: #ec4899;"></i> 1D-CNN</span>
+                            </div>
+                        </div>
+
+                        <!-- Database & Dataset -->
+                        <div class="glass-panel tech-card-group reveal reveal-delay-1">
+                            <h3
+                                style="font-family: var(--font-heading); font-size: 1.1rem; color: var(--neon-cyan); border-bottom: 1px solid rgba(0,240,255,0.12); padding-bottom: 8px; margin: 0;">
+                                <i class="fa-solid fa-database"></i> Database &amp; Dataset
+                            </h3>
+                            <div class="tech-badge-list">
+                                <span class="tech-badge-item">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/supabase/supabase-original.svg"
+                                        alt="Supabase logo" class="tech-stack-svg" loading="lazy">
+                                    Supabase
+                                </span>
+                                <span class="tech-badge-item">
+                                    <i class="fa-solid fa-table" style="color: #10b981;" aria-hidden="true"></i>
+                                    PhysioNet EEG Motor Movement/Imagery Dataset
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Workflow Automation (Proposed Extension) -->
+                        <div class="glass-panel tech-card-group reveal reveal-delay-2"
+                            style="border: 1px dashed rgba(245, 158, 11, 0.35);">
+                            <h3
+                                style="font-family: var(--font-heading); font-size: 1.1rem; color: #fbbf24; border-bottom: 1px solid rgba(245, 158, 11, 0.16); padding-bottom: 8px; margin: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                                <span><i class="fa-solid fa-diagram-next"></i> Workflow Orchestration</span>
+                                <span class="status-pill status-pill-proposed">Proposed Extension</span>
+                            </h3>
+                            <div class="tech-badge-list">
+                                <span class="tech-badge-item">
+                                    <img src="https://cdn.simpleicons.org/n8n/EA4B71"
+                                        alt="n8n logo" class="tech-stack-svg" loading="lazy">
+                                    n8n (Proposed Automation Layer)
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. Milestone Videos -->
+        <section id="videos" style="padding: 40px 0;">
+            <div class="container">
+                <div style="max-width: 900px; margin: 0 auto;">
+                    <h2 class="section-title reveal"><span>09.</span> Milestone Videos &amp; Live Demos</h2>
+                    <p style="color: var(--text-secondary); margin-bottom: 10px; line-height: 1.7;">
+                        Watch the NeuroAgent Milestone 1 and Milestone 2 presentations walking through the dashboard,
+                        ICA decomposition analysis, EEG signal reconstruction, and model evaluation:
+                    </p>
+
+                    <div class="videos-grid">
+                        <!-- Milestone 1 Video -->
+                        <div class="glass-panel video-card reveal">
+                            <div class="video-thumb-box">
+                                <a href="https://youtu.be/MIOSu_217dQ" target="_blank" rel="noopener noreferrer"
+                                    class="video-link-wrapper" aria-label="Watch Milestone 1 Presentation on YouTube">
+                                    <img src="https://img.youtube.com/vi/MIOSu_217dQ/maxresdefault.jpg"
+                                        onerror="this.onerror=null;this.src='https://img.youtube.com/vi/MIOSu_217dQ/hqdefault.jpg';"
+                                        alt="NeuroAgent Milestone 1 Presentation Video Thumbnail">
+                                    <div class="video-play-overlay">
+                                        <div class="play-btn-circle">
+                                            <i class="fa-solid fa-play" aria-hidden="true"></i>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="video-card-meta">
+                                <div>
+                                    <h3 style="font-family: var(--font-heading); font-size: 1.05rem; margin-bottom: 2px;">
+                                        Milestone 1 Presentation</h3>
+                                    <span style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-secondary);">
+                                        Architecture, EEG Pipeline &amp; Initial Prototype
+                                    </span>
+                                </div>
+                                <a href="https://youtu.be/MIOSu_217dQ" target="_blank" rel="noopener noreferrer"
+                                    class="btn btn-secondary" style="padding: 7px 14px; font-size: 0.82rem;">
+                                    <i class="fa-brands fa-youtube"></i> Watch on YouTube
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Milestone 2 Video -->
+                        <div class="glass-panel video-card reveal reveal-delay-1">
+                            <div class="video-thumb-box">
+                                <a href="https://youtu.be/PpmYFDbuxQk" target="_blank" rel="noopener noreferrer"
+                                    class="video-link-wrapper" aria-label="Watch Milestone 2 Demo on YouTube">
+                                    <img src="https://img.youtube.com/vi/PpmYFDbuxQk/maxresdefault.jpg"
+                                        onerror="this.onerror=null;this.src='https://img.youtube.com/vi/PpmYFDbuxQk/hqdefault.jpg';"
+                                        alt="NeuroAgent Milestone 2 Demo Video Thumbnail">
+                                    <div class="video-play-overlay">
+                                        <div class="play-btn-circle">
+                                            <i class="fa-solid fa-play" aria-hidden="true"></i>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="video-card-meta">
+                                <div>
+                                    <h3 style="font-family: var(--font-heading); font-size: 1.05rem; margin-bottom: 2px;">
+                                        Milestone 2 Demo</h3>
+                                    <span style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-secondary);">
+                                        Dashboard, ICA Analysis &amp; EEG Reconstruction
+                                    </span>
+                                </div>
+                                <a href="https://youtu.be/PpmYFDbuxQk" target="_blank" rel="noopener noreferrer"
+                                    class="btn btn-secondary" style="padding: 7px 14px; font-size: 0.82rem;">
+                                    <i class="fa-brands fa-youtube"></i> Watch on YouTube
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. Project Resources & Links -->
+        <section id="links" style="padding: 60px 0; text-align: center;">
+            <div class="container">
+                <div class="glass-panel reveal" style="max-width: 900px; margin: 0 auto; padding: 45px 30px;">
+                    <h2 class="section-title text-neon-glow"
+                        style="font-size: 2rem; margin-bottom: 15px; justify-content: center; text-align: center;">10.
+                        Project Resources</h2>
+                    <p style="color: var(--text-secondary); max-width: 580px; margin: 0 auto 32px auto;">
+                        Access the NeuroAgent source code, final project documentation, base research paper, and both
+                        milestone demonstrations:
+                    </p>
+
+                    <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
+                        <a href="https://github.com/PyarasaniUday/NeuroAgent" target="_blank"
+                            rel="noopener noreferrer" class="btn btn-primary">
+                            <i class="fa-brands fa-github" aria-hidden="true"></i>
+                            <span>View Source Code</span>
+                        </a>
+                        <a href="https://docs.google.com/document/d/1fTr4p8gWnSXezP0eu4gOIljRnzhoPJmF/edit"
+                            target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                            <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
+                            <span>Project Documentation</span>
+                        </a>
+                        <a href="https://drive.google.com/file/d/1FyXhOaR78XJSYw9a2sXW0BEAoiZietVr/view?usp=sharing"
+                            target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                            <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+                            <span>Base Research Paper</span>
+                        </a>
+                        <a href="https://docs.google.com/presentation/d/1IvB53_OT-1yaMtv-jhXhhpK9FOZpzffY/edit?usp=sharing&amp;ouid=106648102601500065642&amp;rtpof=true&amp;sd=true"
+                            target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                            <i class="fa-solid fa-file-powerpoint" aria-hidden="true"></i>
+                            <span>Project PPT</span>
+                        </a>
+                        <a href="#videos" class="btn btn-secondary">
+                            <i class="fa-solid fa-circle-play" aria-hidden="true"></i>
+                            <span>Watch Project Videos</span>
+                        </a>
+                        <a href="index.html#projects" class="btn btn-tertiary">
+                            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                            <span>Back to Projects</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content"
+                style="padding-bottom: 15px; border-bottom: 1px solid rgba(255, 255, 255, 0.03);">
+                <div class="footer-text">
+                    &copy; 2026 <span>Pyarasani Uday Kumar</span>. Built with passion, consistency, and code.
+                </div>
+                <div class="footer-socials">
+                    <a href="https://www.linkedin.com/in/pyarasani-uday-kumar-9b9190366/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3B1h8UChZWR5uLgJzlyb17Gw%3D%3D"
+                        target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i
+                            class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="https://github.com/PyarasaniUday" target="_blank" rel="noopener noreferrer"
+                        aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                </div>
+            </div>
+            <div
+                style="margin-top: 15px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 0.8rem; color: var(--text-secondary); font-family: var(--font-mono);">
+                <div>
+                    <i class="fa-regular fa-envelope" style="color: var(--neon-cyan); margin-right: 5px;"></i>
+                    Email: <a href="mailto:udaypyarasani02@gmail.com"
+                        style="color: inherit; text-decoration: none; transition: var(--transition-fast);"
+                        onmouseover="this.style.color='var(--neon-cyan)'"
+                        onmouseout="this.style.color='inherit'">udaypyarasani02@gmail.com</a>
+                </div>
+                <div>
+                    <i class="fa-brands fa-linkedin-in" style="color: var(--neon-cyan); margin-right: 5px;"></i>
+                    LinkedIn: <a
+                        href="https://www.linkedin.com/in/pyarasani-uday-kumar-9b9190366/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3B1h8UChZWR5uLgJzlyb17Gw%3D%3D"
+                        target="_blank" rel="noopener noreferrer"
+                        style="color: inherit; text-decoration: none; transition: var(--transition-fast);"
+                        onmouseover="this.style.color='var(--neon-cyan)'"
+                        onmouseout="this.style.color='inherit'">Connect on LinkedIn</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal for Architecture Diagram -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const galleryItems = document.querySelectorAll('.gallery-trigger');
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox-modal';
+            lightbox.innerHTML = `
+                <span class="lightbox-close" aria-label="Close modal">&times;</span>
+                <img class="lightbox-content" src="" alt="Enlarged Diagram">
+                <div class="lightbox-caption"></div>
+            `;
+            document.body.appendChild(lightbox);
+
+            const lightboxImg = lightbox.querySelector('.lightbox-content');
+            const lightboxCaption = lightbox.querySelector('.lightbox-caption');
+            const lightboxClose = lightbox.querySelector('.lightbox-close');
+
+            galleryItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    const src = item.getAttribute('src');
+                    const alt = item.getAttribute('alt');
+                    lightboxImg.src = src;
+                    lightboxCaption.textContent = alt;
+                    lightbox.classList.add('active');
+                });
+            });
+
+            lightboxClose.addEventListener('click', () => {
+                lightbox.classList.remove('active');
+            });
+
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) {
+                    lightbox.classList.remove('active');
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && lightbox.classList.contains('active')) {
+                    lightbox.classList.remove('active');
+                }
+            });
+        });
+    </script>
+
+    <!-- JavaScript File -->
+    <script src="script.js"></script>
+</body>
+
+</html>

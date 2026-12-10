@@ -208,39 +208,48 @@ document.addEventListener('DOMContentLoaded', () => {
        3. DYNAMIC TYPING ANIMATION
        ========================================== */
     const typingSpan = document.getElementById('typing-text');
-    const words = ["AI & ML Enthusiast", "Python Developer", "Problem Solver", "DSA Learner", "Future ML Engineer"];
+    const words = [
+        "AI/ML Developer",
+        "Generative AI Developer",
+        "LLM & RAG Developer",
+        "AI Agent Developer",
+        "Python Developer",
+        "Software Developer",
+        "Problem Solver"
+    ];
     let wordIndex = 0;
-    let charIndex = 0;
-    let isDeleting = false;
-    let typingSpeed = 100;
+    let charIndex = words[0].length;
+    let isDeleting = true;
+    let typingSpeed = 85;
 
     function typeEffect() {
         const currentWord = words[wordIndex];
-        
+
         if (isDeleting) {
-            charIndex--;
-            typingSpeed = 50; // Deleting is faster
+            charIndex = Math.max(0, charIndex - 1);
+            typingSpeed = 42; // Smooth, crisp deleting speed
         } else {
-            charIndex++;
-            typingSpeed = 120; // Normal typing speed
+            charIndex = Math.min(currentWord.length, charIndex + 1);
+            typingSpeed = 88; // Smooth typing speed
         }
 
         typingSpan.textContent = currentWord.substring(0, charIndex);
 
         if (!isDeleting && charIndex === currentWord.length) {
             isDeleting = true;
-            typingSpeed = 2000; // Pause at full word
+            typingSpeed = 1800; // Pause at full title
         } else if (isDeleting && charIndex === 0) {
             isDeleting = false;
             wordIndex = (wordIndex + 1) % words.length;
-            typingSpeed = 500; // Pause before typing next word
+            typingSpeed = 380; // Brief pause before typing next title
         }
 
         setTimeout(typeEffect, typingSpeed);
     }
-    
+
     if (typingSpan) {
-        setTimeout(typeEffect, 1000);
+        typingSpan.textContent = words[0];
+        setTimeout(typeEffect, 1800);
     }
 
 
@@ -276,7 +285,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     /* ==========================================
-       5. SCROLL REVEAL & SKILL BARS OBSERVING
+       5. SCROLL REVEAL OBSERVING
        ========================================== */
     const revealElements = document.querySelectorAll('.reveal');
     
@@ -284,16 +293,6 @@ document.addEventListener('DOMContentLoaded', () => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.classList.add('active');
-                
-                // Animate skill bars if this is a skill card
-                const skillBars = entry.target.querySelectorAll('.skill-bar-fill');
-                if (skillBars.length > 0) {
-                    skillBars.forEach(bar => {
-                        const targetWidth = bar.getAttribute('data-percent');
-                        bar.style.width = targetWidth;
-                    });
-                }
-                
                 observer.unobserve(entry.target);
             }
         });
@@ -344,33 +343,125 @@ document.addEventListener('DOMContentLoaded', () => {
        ========================================== */
     const certModal = document.getElementById('cert-modal');
     const certModalImg = document.getElementById('cert-modal-img');
+    const certModalImgContainer = document.getElementById('cert-modal-img-container');
+    const certModalPlaceholder = document.getElementById('cert-modal-placeholder');
+    const certModalPlaceholderText = document.getElementById('cert-modal-placeholder-text');
+    const certModalZoomBtn = document.getElementById('cert-modal-zoom-btn');
     const certModalTitle = document.getElementById('cert-modal-title');
     const certModalDesc = document.getElementById('cert-modal-desc');
     const certModalBadge = document.getElementById('cert-modal-badge');
+    const certModalTabs = document.getElementById('cert-modal-tabs');
+    const certModalNav = document.getElementById('cert-modal-nav');
+    const certModalPrev = document.getElementById('cert-modal-prev');
+    const certModalNext = document.getElementById('cert-modal-next');
+    const certModalCounter = document.getElementById('cert-modal-counter');
     const certModalClose = document.getElementById('cert-modal-close');
     const certCardWrappers = document.querySelectorAll('.cert-card-wrapper');
 
     if (certModal && certCardWrappers.length > 0) {
-        // Open Modal function
-        function openCertModal(title, desc, imgUrl, badge) {
-            certModalImg.src = imgUrl;
-            certModalImg.alt = title;
-            certModalTitle.textContent = title;
-            certModalDesc.textContent = desc;
-            
-            if (badge) {
-                certModalBadge.textContent = badge;
+        let activeGallery = [];
+        let activeIndex = 0;
+
+        function resetZoom() {
+            if (certModalImgContainer) {
+                certModalImgContainer.classList.remove('zoomed');
+            }
+            if (certModalZoomBtn) {
+                certModalZoomBtn.innerHTML = '<i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i><span>Zoom</span>';
+            }
+        }
+
+        function toggleZoom() {
+            if (!certModalImgContainer || certModalImg.style.display === 'none') return;
+            const isZoomed = certModalImgContainer.classList.toggle('zoomed');
+            if (certModalZoomBtn) {
+                certModalZoomBtn.innerHTML = isZoomed
+                    ? '<i class="fa-solid fa-magnifying-glass-minus" aria-hidden="true"></i><span>Reset</span>'
+                    : '<i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i><span>Zoom</span>';
+            }
+        }
+
+        function renderGalleryItem(index) {
+            if (!activeGallery.length) return;
+            activeIndex = (index + activeGallery.length) % activeGallery.length;
+            const item = activeGallery[activeIndex];
+            resetZoom();
+
+            certModalTitle.textContent = item.title || '';
+            certModalDesc.textContent = item.desc || '';
+
+            if (item.badge) {
+                certModalBadge.textContent = item.badge;
                 certModalBadge.style.display = 'inline-block';
             } else {
                 certModalBadge.style.display = 'none';
             }
-            
+
+            if (item.img) {
+                certModalImg.src = item.img;
+                certModalImg.alt = item.title || 'Certificate Image';
+                certModalImg.style.display = 'block';
+                if (certModalPlaceholder) certModalPlaceholder.style.display = 'none';
+                if (certModalZoomBtn) certModalZoomBtn.style.display = 'inline-flex';
+            } else {
+                certModalImg.removeAttribute('src');
+                certModalImg.style.display = 'none';
+                if (certModalPlaceholder) {
+                    certModalPlaceholder.style.display = 'flex';
+                    if (certModalPlaceholderText) {
+                        certModalPlaceholderText.textContent = item.note || 'Certificate image pending upload.';
+                    }
+                }
+                if (certModalZoomBtn) certModalZoomBtn.style.display = 'none';
+            }
+
+            if (certModalTabs) {
+                const tabBtns = certModalTabs.querySelectorAll('.cert-modal-tab');
+                tabBtns.forEach((btn, idx) => {
+                    btn.classList.toggle('active', idx === activeIndex);
+                });
+            }
+
+            if (certModalCounter) {
+                certModalCounter.textContent = `${activeIndex + 1} / ${activeGallery.length}`;
+            }
+        }
+
+        function openCertModal(items, startIndex = 0) {
+            activeGallery = items;
+            const hasMultiple = activeGallery.length > 1;
+
+            if (certModalTabs) {
+                certModalTabs.innerHTML = '';
+                if (hasMultiple) {
+                    activeGallery.forEach((item, idx) => {
+                        const tab = document.createElement('button');
+                        tab.type = 'button';
+                        tab.className = 'cert-modal-tab';
+                        tab.textContent = item.label || item.title || `Item ${idx + 1}`;
+                        tab.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            renderGalleryItem(idx);
+                        });
+                        certModalTabs.appendChild(tab);
+                    });
+                    certModalTabs.style.display = 'flex';
+                } else {
+                    certModalTabs.style.display = 'none';
+                }
+            }
+
+            if (certModalNav) {
+                certModalNav.style.display = hasMultiple ? 'flex' : 'none';
+            }
+
+            renderGalleryItem(startIndex);
             certModal.classList.add('active');
             document.body.style.overflow = 'hidden'; // Lock background scrolling
         }
 
-        // Close Modal function
         function closeCertModal() {
+            resetZoom();
             certModal.classList.remove('active');
             document.body.style.overflow = ''; // Restore scrolling
         }
@@ -378,15 +469,70 @@ document.addEventListener('DOMContentLoaded', () => {
         // Bind click events to wrappers
         certCardWrappers.forEach(wrapper => {
             wrapper.addEventListener('click', (e) => {
-                // Get data attributes
-                const title = wrapper.getAttribute('data-cert-title');
-                const desc = wrapper.getAttribute('data-cert-desc');
-                const imgUrl = wrapper.getAttribute('data-cert-img');
-                const badge = wrapper.getAttribute('data-cert-badge');
-                
-                openCertModal(title, desc, imgUrl, badge);
+                // Allow native expand/collapse inside <details> or navigation via links
+                if (e.target.closest('details') || e.target.closest('a')) {
+                    return;
+                }
+
+                const pageLink = wrapper.getAttribute('data-cert-link');
+                if (pageLink) {
+                    window.location.href = pageLink;
+                    return;
+                }
+
+                const galleryAttr = wrapper.getAttribute('data-cert-gallery');
+                let items = [];
+                if (galleryAttr) {
+                    try {
+                        items = JSON.parse(galleryAttr);
+                    } catch (err) {
+                        items = [];
+                    }
+                }
+
+                if (!items.length) {
+                    items = [{
+                        title: wrapper.getAttribute('data-cert-title'),
+                        desc: wrapper.getAttribute('data-cert-desc'),
+                        img: wrapper.getAttribute('data-cert-img'),
+                        badge: wrapper.getAttribute('data-cert-badge')
+                    }];
+                }
+
+                const indexTrigger = e.target.closest('[data-gallery-index]');
+                const startIndex = indexTrigger ? parseInt(indexTrigger.getAttribute('data-gallery-index'), 10) || 0 : 0;
+
+                openCertModal(items, startIndex);
             });
         });
+
+        if (certModalZoomBtn) {
+            certModalZoomBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                toggleZoom();
+            });
+        }
+
+        if (certModalImg) {
+            certModalImg.addEventListener('click', (e) => {
+                e.stopPropagation();
+                toggleZoom();
+            });
+        }
+
+        if (certModalPrev) {
+            certModalPrev.addEventListener('click', (e) => {
+                e.stopPropagation();
+                renderGalleryItem(activeIndex - 1);
+            });
+        }
+
+        if (certModalNext) {
+            certModalNext.addEventListener('click', (e) => {
+                e.stopPropagation();
+                renderGalleryItem(activeIndex + 1);
+            });
+        }
 
         // Close button click
         if (certModalClose) {
@@ -403,10 +549,15 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        // Escape key close
+        // Escape and Arrow key navigation
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && certModal.classList.contains('active')) {
+            if (!certModal.classList.contains('active')) return;
+            if (e.key === 'Escape') {
                 closeCertModal();
+            } else if (e.key === 'ArrowLeft' && activeGallery.length > 1) {
+                renderGalleryItem(activeIndex - 1);
+            } else if (e.key === 'ArrowRight' && activeGallery.length > 1) {
+                renderGalleryItem(activeIndex + 1);
             }
         });
     }

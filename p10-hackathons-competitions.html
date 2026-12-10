@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Hackathons & Technical Competitions by Pyarasani Uday Kumar featuring HAKITxMRDU'26 (6th Position, Project RAPTOR) and TECHNOVATE '25 (Student Expense Tracker).">
+    <meta name="keywords"
+        content="Hackathons, HAKITxMRDU'26, Project RAPTOR, TECHNOVATE '25, Student Expense Tracker, KMCE, MRDU, Pyarasani Uday Kumar">
+    <meta name="author" content="Pyarasani Uday Kumar">
+    <title>Hackathons &amp; Technical Competitions | Pyarasani Uday Kumar</title>
+
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Case Study Style Consistent with NeuroAgent & Deepfake Pages */
+        .case-study-hero {
+            padding-top: 140px;
+            padding-bottom: 48px;
+            text-align: center;
+            position: relative;
+            background: radial-gradient(circle at top, rgba(0, 240, 255, 0.06) 0%, transparent 70%);
+        }
+
+        .btn-back {
+            margin-bottom: 24px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--neon-cyan);
+            text-decoration: none;
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            transition: var(--transition-fast);
+        }
+
+        .btn-back:hover {
+            text-shadow: 0 0 8px var(--neon-cyan);
+            transform: translateX(-4px);
+        }
+
+        .hero-badges {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 22px 0 0;
+        }
+
+        .hero-badge {
+            font-family: var(--font-heading);
+            font-weight: 600;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Hackathon Sections */
+        .hackathon-section {
+            padding: 30px 0;
+        }
+
+        .hackathon-panel {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 34px;
+        }
+
+        .hackathon-panel-featured {
+            border-color: rgba(0, 240, 255, 0.42);
+            background: linear-gradient(135deg, rgba(10, 14, 28, 0.86) 0%, rgba(0, 114, 255, 0.08) 55%, rgba(0, 240, 255, 0.06) 100%);
+            box-shadow: 0 12px 36px rgba(0, 240, 255, 0.14), inset 0 0 24px rgba(0, 240, 255, 0.04);
+        }
+
+        .hackathon-panel-featured:hover {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 16px 42px rgba(0, 240, 255, 0.22), inset 0 0 28px rgba(0, 240, 255, 0.07);
+        }
+
+        .hackathon-split {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 36px;
+            align-items: center;
+        }
+
+        @media (max-width: 992px) {
+            .hackathon-split {
+                grid-template-columns: 1fr;
+                gap: 28px;
+            }
+        }
+
+        .hackathon-header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .hackathon-icon-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: rgba(0, 240, 255, 0.1);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            color: var(--neon-cyan);
+            box-shadow: 0 0 16px rgba(0, 240, 255, 0.2);
+            flex-shrink: 0;
+        }
+
+        .hackathon-badges-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .hackathon-title {
+            font-family: var(--font-heading);
+            font-size: clamp(1.45rem, 2.5vw, 1.85rem);
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 14px;
+            line-height: 1.25;
+        }
+
+        .hackathon-desc {
+            color: var(--text-secondary);
+            font-size: 0.98rem;
+            line-height: 1.72;
+            margin-bottom: 22px;
+        }
+
+        .hackathon-meta-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        @media (max-width: 576px) {
+            .hackathon-meta-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hackathon-panel {
+                padding: 22px;
+            }
+        }
+
+        .hackathon-meta-item {
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid rgba(0, 240, 255, 0.12);
+            border-radius: 10px;
+            padding: 11px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .hackathon-meta-label {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--neon-cyan);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .hackathon-meta-value {
+            font-family: var(--font-heading);
+            font-size: 0.94rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            line-height: 1.35;
+        }
+
+        .hackathon-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        /* Browser Mockup Certificate Frame */
+        .browser-mockup {
+            background: #090b11;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            box-shadow: 0 20px 45px rgba(0, 240, 255, 0.08), 0 0 20px rgba(0, 0, 0, 0.8);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition-smooth);
+        }
+
+        .browser-mockup:hover {
+            border-color: rgba(0, 240, 255, 0.35);
+            box-shadow: 0 25px 50px rgba(0, 240, 255, 0.16);
+        }
+
+        .browser-header {
+            background: rgba(255, 255, 255, 0.02);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .browser-dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .browser-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .browser-dot.red {
+            background: #ff5f56;
+        }
+
+        .browser-dot.yellow {
+            background: #ffbd2e;
+        }
+
+        .browser-dot.green {
+            background: #27c93f;
+        }
+
+        .browser-address {
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 6px;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            padding: 4px 12px;
+            flex: 1;
+            max-width: 240px;
+            text-align: center;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .browser-body {
+            position: relative;
+            background: #0b0e17;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            min-height: 260px;
+        }
+
+        .browser-img {
+            width: 100%;
+            height: auto;
+            max-height: 360px;
+            object-fit: contain;
+            border-radius: 6px;
+            transition: transform 0.5s ease;
+            display: block;
+        }
+
+        .browser-mockup:hover .browser-img {
+            transform: scale(1.02);
+        }
+
+        .cert-missing-fallback {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 10px;
+            padding: 36px 20px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .cert-missing-fallback i {
+            font-size: 2.2rem;
+            color: var(--neon-cyan);
+            opacity: 0.85;
+        }
+
+        /* Lightbox Modal */
+        .lightbox-modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(3, 3, 6, 0.95);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .lightbox-modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .lightbox-inner {
+            position: relative;
+            max-width: 960px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .lightbox-content {
+            max-width: 100%;
+            max-height: 78vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border: 2px solid rgba(0, 240, 255, 0.38);
+            border-radius: 12px;
+            box-shadow: 0 0 36px rgba(0, 240, 255, 0.25);
+            background: #0a0b14;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 24px;
+            right: 30px;
+            font-size: 2.1rem;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: var(--transition-fast);
+            z-index: 10001;
+        }
+
+        .lightbox-close:hover {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 8px var(--neon-cyan);
+        }
+
+        .lightbox-caption {
+            color: var(--text-secondary);
+            font-family: var(--font-heading);
+            font-size: 0.95rem;
+            text-align: center;
+            background: rgba(10, 11, 20, 0.88);
+            padding: 10px 18px;
+            border-radius: 8px;
+            border: 1px solid rgba(0, 240, 255, 0.2);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Interactive Canvas Particle Background -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Sticky Navigation Bar -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="index.html#home" class="logo" aria-label="Home">
+                <span>&lt;/&gt;</span> Uday Kumar
+            </a>
+
+            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle Navigation Menu" aria-controls="nav-links"
+                aria-expanded="false">
+                <i class="fa-solid fa-bars-staggered"></i>
+            </button>
+
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#skills">Skills</a></li>
+                <li><a href="index.html#projects">Projects</a></li>
+                <li><a href="index.html#certifications" class="active">Certifications</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Details Section -->
+        <section class="case-study-hero">
+            <div class="container">
+                <div>
+                    <a href="index.html#certifications" class="btn-back">
+                        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                        <span>Back to Portfolio</span>
+                    </a>
+                </div>
+
+                <div class="hero-welcome" style="margin: 0 auto 18px;">
+                    <span class="hero-status-dot" aria-hidden="true"></span>
+                    <span>Hackathons &amp; Technical Competitions</span>
+                </div>
+
+                <h1 class="hero-title text-neon-glow" style="font-size: clamp(2.1rem, 4.2vw, 3.4rem);">
+                    Hackathons &amp; Technical Competitions
+                </h1>
+
+                <p class="hero-tagline" style="margin: 16px auto 0; max-width: 680px;">
+                    Building, Competing, Innovating &ndash; My Hackathon Journey.
+                </p>
+
+                <div class="hero-badges">
+                    <span class="hero-badge"
+                        style="background: rgba(0, 240, 255, 0.14); color: var(--neon-cyan); border: 1px solid rgba(0, 240, 255, 0.35);">6th
+                        Place &middot; HAKITxMRDU'26</span>
+                    <span class="hero-badge"
+                        style="background: rgba(112, 0, 255, 0.15); color: #a855f7; border: 1px solid rgba(112, 0, 255, 0.3);">National
+                        Level Hackathon</span>
+                    <span class="hero-badge"
+                        style="background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3);">On-Campus
+                        Hackathon</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hackathon 1 (Featured): HAKITxMRDU'26 -->
+        <section id="hakit-mrdu" class="hackathon-section">
+            <div class="container">
+                <div class="glass-panel hackathon-panel hackathon-panel-featured reveal">
+                    <div class="hackathon-split">
+                        <!-- Left: Details -->
+                        <div>
+                            <div class="hackathon-header-row">
+                                <div class="hackathon-icon-box" aria-hidden="true">
+                                    <i class="fa-solid fa-trophy"></i>
+                                </div>
+                                <div class="hackathon-badges-row">
+                                    <span class="project-badge"
+                                        style="background: rgba(0, 240, 255, 0.16); color: var(--neon-cyan); border: 1px solid var(--neon-cyan); box-shadow: 0 0 12px rgba(0, 240, 255, 0.25);">6TH
+                                        PLACE</span>
+                                    <span class="project-badge"
+                                        style="background: rgba(112, 0, 255, 0.15); color: #a855f7; border: 1px solid rgba(112, 0, 255, 0.35);">National
+                                        Level Hackathon</span>
+                                </div>
+                            </div>
+
+                            <h2 class="hackathon-title">HAKITxMRDU'26 &ndash; 24 Hours National Level Hackathon</h2>
+
+                            <p class="hackathon-desc">
+                                Participated in HAKITxMRDU'26, a 24-hour national-level hackathon hosted by Malla Reddy
+                                Deemed to be University. Collaborated with my team to develop Project RAPTOR and secured
+                                6th position among 60+ participating teams.
+                            </p>
+
+                            <div class="hackathon-meta-grid">
+                                <div class="hackathon-meta-item">
+                                    <span class="hackathon-meta-label">Event</span>
+                                    <span class="hackathon-meta-value">HAKITxMRDU'26</span>
+                                </div>
+                                <div class="hackathon-meta-item">
+                                    <span class="hackathon-meta-label">Organizer</span>
+                                    <span class="hackathon-meta-value">Malla Reddy Deemed to be University</span>
+                                </div>
+                                <div class="hackathon-meta-item">
+                                    <span class="hackathon-meta-label">Date &amp; Duration</span>
+                                    <span class="hackathon-meta-value">22&ndash;23 August 2026 &middot; 24 Hours</span>
+                                </div>
+                                <div class="hackathon-meta-item">
+                                    <span class="hackathon-meta-label">Achievement</span>
+                                    <span class="hackathon-meta-value" style="color: var(--neon-cyan);">6th Position among
+                                        60+ teams</span>
+                                </div>
+                                <div class="hackathon-meta-item" style="grid-column: 1 / -1;">
+                                    <span class="hackathon-meta-label">Project Name</span>
+                                    <span class="hackathon-meta-value">Project RAPTOR</span>
+                                </div>
+                            </div>
+
+                            <div class="hackathon-actions">
+                                <button type="button" class="btn btn-primary cert-preview-trigger"
+                                    data-cert-src="Certificates/malla reddy tech fusion.png"
+                                    data-cert-title="HAKITxMRDU'26 – 6th Position Certificate (Project RAPTOR)">
+                                    <i class="fa-solid fa-award" aria-hidden="true"></i>
+                                    <span>View Certificate</span>
+                                </button>
+                                <a href="https://github.com/PyarasaniUday/ProjectRAPTOR" target="_blank"
+                                    rel="noopener noreferrer" class="btn btn-secondary">
+                                    <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                    <span>GitHub Repository</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Right: Certificate Preview -->
+                        <div class="browser-mockup cert-preview-trigger" style="cursor: pointer;"
+                            data-cert-src="Certificates/malla reddy tech fusion.png"
+                            data-cert-title="HAKITxMRDU'26 – 6th Position Certificate (Project RAPTOR)">
+                            <div class="browser-header">
+                                <div class="browser-dots">
+                                    <span class="browser-dot red"></span>
+                                    <span class="browser-dot yellow"></span>
+                                    <span class="browser-dot green"></span>
+                                </div>
+                                <div class="browser-address">malla reddy tech fusion.png</div>
+                                <div style="font-size: 0.76rem; color: var(--neon-cyan); white-space: nowrap;">
+                                    <i class="fa-solid fa-magnifying-glass-plus"></i> Enlarge
+                                </div>
+                            </div>
+                            <div class="browser-body">
+                                <img src="Certificates/malla reddy tech fusion.png"
+                                    alt="HAKITxMRDU'26 Hackathon Certificate" class="browser-img"
+                                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                <div class="cert-missing-fallback">
+                                    <i class="fa-solid fa-certificate" aria-hidden="true"></i>
+                                    <span>Place <strong>malla reddy tech fusion.png</strong> inside
+                                        <strong>Certificates/</strong> to display the certificate preview.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hackathon 2: TECHNOVATE '25 -->
+        <section id="technovate-25" class="hackathon-section">
+            <div class="container">
+                <div class="glass-panel hackathon-panel reveal">
+                    <div class="hackathon-split">
+                        <!-- Left: Details -->
+                        <div>
+                            <div class="hackathon-header-row">
+                                <div class="hackathon-icon-box" aria-hidden="true">
+                                    <i class="fa-solid fa-rocket"></i>
+                                </div>
+                                <div class="hackathon-badges-row">
+                                    <span class="project-badge"
+                                        style="background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35);">On-Campus
+                                        Hackathon</span>
+                                    <span class="project-badge"
+                                        style="background: rgba(0, 114, 255, 0.15); color: #60a5fa; border: 1px solid rgba(0, 114, 255, 0.35);">Participation</span>
+                                </div>
+                            </div>
+
+                            <h2 class="hackathon-title">TECHNOVATE '25 &ndash; On-Campus Hackathon</h2>
+
+                            <p class="hackathon-desc">
+                                Participated in TECHNOVATE '25, an on-campus hackathon at Keshav Memorial College of
+                                Engineering. Developed the Student Expense Tracker project, gaining practical experience
+                                in rapid development, teamwork and problem-solving.
+                            </p>
+
+                            <div class="hackathon-meta-grid">
+                                <div class="hackathon-meta-item">
+                                    <span class="hackathon-meta-label">Event</span>
+                                    <span class="hackathon-meta-value">TECHNOVATE '25</span>
+                                </div>
+                                <div class="hackathon-meta-item">
+                                    <span class="hackathon-meta-label">Organizer</span>
+                                    <span class="hackathon-meta-value">Keshav Memorial College of Engineering
+                                        (KMCE)</span>
+                                </div>
+                                <div class="hackathon-meta-item">
+                                    <span class="hackathon-meta-label">Date &amp; Type</span>
+                                    <span class="hackathon-meta-value">25&ndash;26 April 2025 &middot; On-Campus
+                                        Hackathon</span>
+                                </div>
+                                <div class="hackathon-meta-item">
+                                    <span class="hackathon-meta-label">Achievement</span>
+                                    <span class="hackathon-meta-value">Participation</span>
+                                </div>
+                                <div class="hackathon-meta-item" style="grid-column: 1 / -1;">
+                                    <span class="hackathon-meta-label">Project Name</span>
+                                    <span class="hackathon-meta-value">Student Expense Tracker</span>
+                                </div>
+                            </div>
+
+                            <div class="hackathon-actions">
+                                <button type="button" class="btn btn-primary cert-preview-trigger"
+                                    data-cert-src="Certificates/technovate participation.jpeg"
+                                    data-cert-title="TECHNOVATE '25 – On-Campus Hackathon Participation Certificate">
+                                    <i class="fa-solid fa-certificate" aria-hidden="true"></i>
+                                    <span>View Certificate</span>
+                                </button>
+                                <a href="https://github.com/PyarasaniUday/Student-Expensive-Tracker-" target="_blank"
+                                    rel="noopener noreferrer" class="btn btn-secondary">
+                                    <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                    <span>GitHub Repository</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Right: Certificate Preview -->
+                        <div class="browser-mockup cert-preview-trigger" style="cursor: pointer;"
+                            data-cert-src="Certificates/technovate participation.jpeg"
+                            data-cert-title="TECHNOVATE '25 – On-Campus Hackathon Participation Certificate">
+                            <div class="browser-header">
+                                <div class="browser-dots">
+                                    <span class="browser-dot red"></span>
+                                    <span class="browser-dot yellow"></span>
+                                    <span class="browser-dot green"></span>
+                                </div>
+                                <div class="browser-address">technovate participation.jpeg</div>
+                                <div style="font-size: 0.76rem; color: var(--neon-cyan); white-space: nowrap;">
+                                    <i class="fa-solid fa-magnifying-glass-plus"></i> Enlarge
+                                </div>
+                            </div>
+                            <div class="browser-body">
+                                <img src="Certificates/technovate participation.jpeg"
+                                    alt="TECHNOVATE '25 Participation Certificate" class="browser-img"
+                                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                <div class="cert-missing-fallback">
+                                    <i class="fa-solid fa-certificate" aria-hidden="true"></i>
+                                    <span>Certificate image not found in <strong>Certificates/</strong>.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Back Navigation CTA -->
+        <section id="links" style="padding: 50px 0 80px; text-align: center;">
+            <div class="container">
+                <div class="glass-panel reveal" style="max-width: 780px; margin: 0 auto; padding: 38px 28px;">
+                    <h2 class="section-title text-neon-glow"
+                        style="font-size: 1.85rem; margin-bottom: 14px; justify-content: center; text-align: center;">
+                        Explore Repositories &amp; Portfolio</h2>
+                    <p style="color: var(--text-secondary); max-width: 520px; margin: 0 auto 28px auto;">
+                        Explore the source code for both hackathon builds or return to the main portfolio:
+                    </p>
+
+                    <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
+                        <a href="https://github.com/PyarasaniUday/ProjectRAPTOR" target="_blank"
+                            rel="noopener noreferrer" class="btn btn-primary">
+                            <i class="fa-brands fa-github" aria-hidden="true"></i>
+                            <span>Project RAPTOR Repo</span>
+                        </a>
+                        <a href="https://github.com/PyarasaniUday/Student-Expensive-Tracker-" target="_blank"
+                            rel="noopener noreferrer" class="btn btn-secondary">
+                            <i class="fa-brands fa-github" aria-hidden="true"></i>
+                            <span>Student Expense Tracker Repo</span>
+                        </a>
+                        <a href="index.html#certifications" class="btn btn-tertiary">
+                            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                            <span>Back to Certifications</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content"
+                style="padding-bottom: 15px; border-bottom: 1px solid rgba(255, 255, 255, 0.03);">
+                <div class="footer-text">
+                    &copy; 2026 <span>Pyarasani Uday Kumar</span>. Built with passion, consistency, and code.
+                </div>
+                <div class="footer-socials">
+                    <a href="https://www.linkedin.com/in/pyarasani-uday-kumar-9b9190366/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3B1h8UChZWR5uLgJzlyb17Gw%3D%3D"
+                        target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i
+                            class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="https://github.com/PyarasaniUday" target="_blank" rel="noopener noreferrer"
+                        aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                </div>
+            </div>
+            <div
+                style="margin-top: 15px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 0.8rem; color: var(--text-secondary); font-family: var(--font-mono);">
+                <div>
+                    <i class="fa-regular fa-envelope" style="color: var(--neon-cyan); margin-right: 5px;"></i>
+                    Email: <a href="mailto:udaypyarasani02@gmail.com"
+                        style="color: inherit; text-decoration: none; transition: var(--transition-fast);"
+                        onmouseover="this.style.color='var(--neon-cyan)'"
+                        onmouseout="this.style.color='inherit'">udaypyarasani02@gmail.com</a>
+                </div>
+                <div>
+                    <i class="fa-brands fa-linkedin-in" style="color: var(--neon-cyan); margin-right: 5px;"></i>
+                    LinkedIn: <a
+                        href="https://www.linkedin.com/in/pyarasani-uday-kumar-9b9190366/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3B1h8UChZWR5uLgJzlyb17Gw%3D%3D"
+                        target="_blank" rel="noopener noreferrer"
+                        style="color: inherit; text-decoration: none; transition: var(--transition-fast);"
+                        onmouseover="this.style.color='var(--neon-cyan)'"
+                        onmouseout="this.style.color='inherit'">Connect on LinkedIn</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Enlarged Certificate Lightbox Modal -->
+    <div id="hackathon-lightbox" class="lightbox-modal" aria-hidden="true">
+        <span class="lightbox-close" id="hackathon-lightbox-close" aria-label="Close certificate preview">&times;</span>
+        <div class="lightbox-inner">
+            <img class="lightbox-content" id="hackathon-lightbox-img" src="" alt="Enlarged Certificate Preview">
+            <div class="cert-missing-fallback" id="hackathon-lightbox-fallback"
+                style="background: rgba(10, 11, 20, 0.9); border: 1px solid rgba(0, 240, 255, 0.25); border-radius: 12px; max-width: 480px;">
+                <i class="fa-solid fa-certificate" aria-hidden="true"></i>
+                <span id="hackathon-lightbox-fallback-text">Certificate image pending upload inside
+                    <strong>Certificates/</strong>.</span>
+            </div>
+            <div class="lightbox-caption" id="hackathon-lightbox-caption"></div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const triggers = document.querySelectorAll('.cert-preview-trigger');
+            const modal = document.getElementById('hackathon-lightbox');
+            const modalImg = document.getElementById('hackathon-lightbox-img');
+            const modalFallback = document.getElementById('hackathon-lightbox-fallback');
+            const modalFallbackText = document.getElementById('hackathon-lightbox-fallback-text');
+            const modalCaption = document.getElementById('hackathon-lightbox-caption');
+            const modalClose = document.getElementById('hackathon-lightbox-close');
+
+            function closeLightbox() {
+                modal.classList.remove('active');
+                modal.setAttribute('aria-hidden', 'true');
+                document.body.style.overflow = '';
+            }
+
+            triggers.forEach(trigger => {
+                trigger.addEventListener('click', () => {
+                    const src = trigger.getAttribute('data-cert-src');
+                    const title = trigger.getAttribute('data-cert-title') || 'Certificate Preview';
+
+                    modalFallback.style.display = 'none';
+                    modalImg.style.display = 'block';
+                    modalImg.onerror = () => {
+                        modalImg.style.display = 'none';
+                        modalFallback.style.display = 'flex';
+                        modalFallbackText.textContent = `${src} not found yet. Place the uploaded file in Certificates/ to preview it.`;
+                    };
+                    modalImg.src = src;
+                    modalImg.alt = title;
+                    modalCaption.textContent = title;
+                    modal.classList.add('active');
+                    modal.setAttribute('aria-hidden', 'false');
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+
+            if (modalClose) {
+                modalClose.addEventListener('click', closeLightbox);
+            }
+
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal || e.target.classList.contains('lightbox-inner')) {
+                    closeLightbox();
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && modal.classList.contains('active')) {
+                    closeLightbox();
+                }
+            });
+        });
+    </script>
+
+    <!-- JavaScript File -->
+    <script src="script.js"></script>
+</body>
+
+</html>
